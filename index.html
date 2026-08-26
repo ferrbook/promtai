@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>promtai - Reverse Engineer Any Codebase or Website Into an AI Prompt</title>
+    <meta name="description" content="Convert any GitHub repository or website URL into a complete, structured system prompt for Cursor, Claude, ChatGPT, or Windsurf. 100% free, client-side, unlimited." />
+    <meta name="keywords" content="promtai, GitHub to Prompt, Codebase to Prompt, Reverse Engineer Code, AI Prompt Generator, Website to Prompt, Cursor Prompt, Claude System Prompt, Hostinger Hosting Discount" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="promtai" />
+    <link rel="manifest" href="/manifest.json" />
+    <script>
+      (function() {
+        try {
+          var savedLang = localStorage.getItem('promtai_language');
+          if (savedLang === 'ar') {
+            document.documentElement.lang = 'ar';
+            document.documentElement.dir = 'rtl';
+          } else {
+            document.documentElement.lang = 'en';
+            document.documentElement.dir = 'ltr';
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var fetchVal = originalFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return fetchVal || originalFetch;
+            },
+            set: function(fn) {
+              fetchVal = fn;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          // ignore if already non-configurable
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-white text-slate-900 antialiased font-sans selection:bg-slate-900 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

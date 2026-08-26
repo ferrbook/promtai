@@ -1,0 +1,6 @@
+{
+  "name": "promtai",
+  "description": "Reverse engineer any GitHub repository or website URL into a structured system prompt for AI tools like Cursor, Claude, and ChatGPT. 100% free, client-side, no database or login required.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
