@@ -49,6 +49,7 @@ export type RuleTabType =
   | 'claude' 
   | 'copilot' 
   | 'agents' 
+  | 'chunks'
   | 'agentplan'
   | 'diagram'
   | 'types'
@@ -67,7 +68,11 @@ export type LegalModalType =
   | 'license' 
   | 'cleanroom'
   | 'faq' 
+  | 'sitemap'
+  | 'guide'
   | 'hostinger' 
+  | 'bolt'
+  | 'features'
   | 'history'
   | 'extension'
   | 'sandbox'
@@ -156,6 +161,36 @@ export interface TypescriptSchemaExport {
   rawTypeScript: string;
 }
 
+export interface MicroContextChunk {
+  id: string;
+  stepNumber: number;
+  totalSteps: number;
+  phaseKey: 'core' | 'contracts' | 'state' | 'features' | 'harness';
+  phaseTitle: {
+    en: string;
+    ar: string;
+  };
+  phaseSubtitle: {
+    en: string;
+    ar: string;
+  };
+  purpose: {
+    en: string;
+    ar: string;
+  };
+  estimatedTokens: number;
+  targetModule?: string;
+  submodules?: string[];
+  prompt: string;
+}
+
+export interface MonorepoStructure {
+  isMonorepo: boolean;
+  monorepoTool?: 'Turborepo' | 'Nx' | 'pnpm Workspaces' | 'Lerna' | 'Multi-Package';
+  packages: Array<{ name: string; path: string; role: string }>;
+  apps: Array<{ name: string; path: string; role: string }>;
+}
+
 export interface ArchitectureInspection {
   designTokens: DesignTokenInfo[];
   componentTree: string[];
@@ -172,6 +207,8 @@ export interface ArchitectureInspection {
   agentPlan: AgentPhaseStep[];
   diagramData: ArchitectureDiagramData;
   schemaExport: TypescriptSchemaExport;
+  microChunks?: MicroContextChunk[];
+  monorepoInfo?: MonorepoStructure;
 }
 
 export interface ExtractedRepoData {

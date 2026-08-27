@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Sparkles, Copy, Check, ExternalLink, ShieldCheck, Zap } from 'lucide-react';
+import { Copy, Check, ExternalLink, Zap, Server } from 'lucide-react';
 import { LanguageType } from '../types';
 import { translations } from '../utils/translations';
 
@@ -9,10 +9,12 @@ interface HostingerBannerProps {
 
 export const HostingerBanner: React.FC<HostingerBannerProps> = ({ lang }) => {
   const t = translations[lang];
+  const isAr = lang === 'ar';
   const [copiedCode, setCopiedCode] = useState(false);
 
   const referralCode = 'CQFLAFTAWWCZ';
-  const referralUrl = 'https://www.hostinger.com?REFERRALCODE=CQFLAFTAWWCZ';
+  const hostingerUrl = 'https://www.hostinger.com?REFERRALCODE=CQFLAFTAWWCZ';
+  const boltUrl = 'https://bolt.cello.so/DYqpCIdIPWI';
 
   const handleCopyCode = () => {
     navigator.clipboard.writeText(referralCode);
@@ -21,68 +23,81 @@ export const HostingerBanner: React.FC<HostingerBannerProps> = ({ lang }) => {
   };
 
   return (
-    <section className="max-w-4xl mx-auto px-4 my-12">
-      <div className="bg-slate-900 text-white rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0px_0px_rgba(245,158,11,1)] p-6 sm:p-8 relative overflow-hidden">
+    <section className="max-w-4xl mx-auto px-4 my-6">
+      {/* Compact, elegant dual promo ribbon (Non-intrusive bars) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
         
-        {/* Background Accent Pill */}
-        <div className="absolute -top-12 -right-12 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        {/* ⚡ 1. Bolt.new Slim Promo Ribbon */}
+        <a
+          id="bolt-slim-banner-link"
+          href={boltUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group px-3.5 py-2.5 bg-gradient-to-r from-amber-400/10 via-amber-300/5 to-amber-400/10 hover:from-amber-400/20 hover:to-amber-400/20 dark:from-amber-950/40 dark:via-slate-900 dark:to-amber-950/40 dark:hover:from-amber-950/60 dark:hover:to-amber-950/60 rounded-xl border border-amber-300/80 dark:border-amber-700/60 flex items-center justify-between transition active:scale-[0.99] text-slate-900 dark:text-slate-100"
+          title="Bolt.new AI IDE - 20% off for 3 months"
+        >
+          <div className="flex items-center space-x-2.5 rtl:space-x-reverse min-w-0">
+            <span className="w-6 h-6 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center font-black shrink-0 shadow-sm">
+              <Zap className="w-3.5 h-3.5 fill-slate-950" />
+            </span>
+            <div className="min-w-0">
+              <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                <span className="font-extrabold text-xs text-slate-900 dark:text-amber-300 truncate">
+                  {isAr ? 'بيئة بولت (Bolt.new) السحابية' : 'Bolt.new In-Browser IDE'}
+                </span>
+                <span className="text-[9px] font-mono bg-amber-400 text-slate-950 px-1 py-0.2 rounded font-black shrink-0">
+                  -20%
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                {isAr ? 'سجّل مجاناً ووفّر 20% لمدة 3 أشهر' : 'Free sign-up + 20% off 3 months'}
+              </p>
+            </div>
+          </div>
+          <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-900 dark:group-hover:text-amber-300 transition shrink-0 ml-2 rtl:ml-0 rtl:mr-2" />
+        </a>
 
-        <div className="relative z-10 space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider border border-amber-300">
-              ⚡ {t.hostingerBadge}
+        {/* 🌐 2. Hostinger Slim Promo Ribbon */}
+        <div className="px-3.5 py-2.5 bg-slate-50 hover:bg-slate-100/80 dark:bg-slate-900/80 dark:hover:bg-slate-850 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between transition text-slate-900 dark:text-slate-100">
+          <div className="flex items-center space-x-2.5 rtl:space-x-reverse min-w-0">
+            <span className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-black shrink-0 shadow-sm">
+              <Server className="w-3.5 h-3.5" />
             </span>
-            <span className="text-xs font-mono text-amber-300 font-semibold">
-              Hostinger Referral Code: {referralCode}
-            </span>
+            <div className="min-w-0">
+              <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                <span className="font-extrabold text-xs text-slate-900 dark:text-white truncate">
+                  {isAr ? 'استضافة هوستنجر السحابية' : 'Hostinger Cloud Hosting'}
+                </span>
+                <span className="text-[9px] font-mono bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-300 dark:border-indigo-800 px-1 py-0.2 rounded font-bold shrink-0">
+                  Code: CQFLAFTAWWCZ
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate">
+                {isAr ? 'خصم إضافي 20% مع نطاق وSSL مجاني' : 'Extra 20% off with free domain & SSL'}
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-2">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {lang === 'ar' ? 'عروض استضافة هوستنجر (Hostinger) بخصم 20% إضافي' : 'Hostinger Cloud Hosting with 20% Extra Discount'}
-            </h3>
-            <p className="text-sm text-slate-300 leading-relaxed max-w-2xl">
-              {lang === 'ar'
-                ? 'استضِح مواقعك وتطبيقاتك على أسرع خوادم Cloud & WordPress عالمياً بخصم 20% إضافي عند استخدام رابط الخصم أو كود الإحالة الخاص بنا.'
-                : 'Deploy your web applications on ultra-fast Cloud & WordPress infrastructure with an exclusive 20% discount using our official referral code.'}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-            <a
-              href={referralUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm rounded-xl border-2 border-amber-300 shadow-[3px_3px_0px_0px_rgba(255,255,255,1)] transition flex items-center justify-center space-x-2 rtl:space-x-reverse"
-            >
-              <span>{t.claimDiscountBtn}</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
-
+          <div className="flex items-center space-x-1.5 rtl:space-x-reverse shrink-0 ml-2 rtl:ml-0 rtl:mr-2">
             <button
               onClick={handleCopyCode}
-              className="px-4 py-3.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs rounded-xl border border-slate-700 transition flex items-center justify-center space-x-2 rtl:space-x-reverse"
+              className="p-1.5 bg-white dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg border border-slate-200 dark:border-slate-700 text-[10px] flex items-center space-x-1 rtl:space-x-reverse transition"
+              title="Copy referral code"
             >
-              {copiedCode ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-amber-400" />}
-              <span>{copiedCode ? t.copied : `Copy Code: ${referralCode}`}</span>
+              {copiedCode ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
             </button>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-xs text-slate-400 font-medium">
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>Free SSL & Daily Backups</span>
-            </div>
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <Zap className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>NVMe Storage & 99.9% Uptime</span>
-            </div>
-            <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
-              <span>30-Day Money Back Guarantee</span>
-            </div>
+            <a
+              href={hostingerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-[10px] font-bold flex items-center transition"
+              title="Claim discount on Hostinger"
+            >
+              <ExternalLink className="w-3 h-3" />
+            </a>
           </div>
         </div>
+
       </div>
     </section>
   );

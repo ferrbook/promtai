@@ -1,0 +1,38 @@
+{
+  "name": "promtai-cli",
+  "version": "1.0.0",
+  "description": "Ultra-fast, zero-dependency Clean-Room Reverse Engineering & AI Prompt Architecture CLI. Generates promtai-blueprint.md instantly from any codebase.",
+  "main": "bin/promtai.js",
+  "bin": {
+    "promtai": "bin/promtai.js",
+    "promtai-cli": "bin/promtai.js"
+  },
+  "scripts": {
+    "start": "node bin/promtai.js"
+  },
+  "keywords": [
+    "promtai",
+    "promtai-cli",
+    "ai-prompt",
+    "cursorrules",
+    "claude-md",
+    "clean-room",
+    "reverse-engineer",
+    "codebase-to-prompt",
+    "blueprint"
+  ],
+  "author": "promtai Architecture Core",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ferrbook/promtai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ferrbook/promtai/issues"
+  },
+  "homepage": "https://promtai.com",
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "preferGlobal": true
+}

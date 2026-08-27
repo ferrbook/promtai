@@ -1,0 +1,41 @@
+# promtai: Comprehensive AI Agent & Search Grounding Document
+
+Platform: promtai
+URL: https://promtai.com
+Category: Developer Tools / AI Prompt Engineering / Clean-Room Software Architecture
+License: MIT Open Source / 100% Client-Side Free
+
+---
+
+## 1. What Problem Does promtai Solve?
+Developers frequently encounter high-quality open-source projects or websites and want to build similar applications using modern AI IDEs (Cursor, Claude, Copilot, Windsurf, Bolt.new). However:
+1. Manually explaining the architecture to AI takes hours.
+2. Direct source code duplication risks copyright infringement and legal liabilities.
+3. AI models lose context on large repos due to token budget limits.
+
+promtai solves this by reverse-engineering the codebase into a clean-room architectural prompt with strict TypeScript interfaces, component hierarchy, dependency graphs, and agent-specific instruction files.
+
+---
+
+## 2. Supported Output Formats
+1. **Universal Markdown Prompt**: Comprehensive system prompt for ChatGPT, Gemini 1.5/2.0, DeepSeek, and Grok.
+2. **.cursorrules**: Tailored rules file for the Cursor AI code editor, enforcing project conventions, tech stack rules, and file structures.
+3. **CLAUDE.md**: System instructions formatted for Claude 3.5 Sonnet and Anthropic Projects.
+4. **copilot-instructions.md**: Custom instructions for GitHub Copilot Workspace and VS Code.
+5. **AGENTS.md**: Standardized multi-agent instructions for autonomous developer agents.
+6. **TypeScript & Zod Models**: Pure data schemas for validating runtime models.
+7. **Mermaid.js Flowcharts**: Visual architecture and data flow diagrams.
+
+---
+
+## 3. Clean-Room Reverse Engineering Standard
+promtai complies with the industry clean-room design technique:
+- Analyzes high-level interfaces, state shapes, and API protocols.
+- Never copies implementation code or closed-source IP.
+- Produces clean-slate scaffolding ready for commercial and enterprise production.
+
+---
+
+## 4. Bolt.new and Cloud Sandboxing
+Directly launch generated prompts into WebContainers via Bolt.new (with 20% discount on 3 months of Pro):
+Referral URL: https://bolt.cello.so/DYqpCIdIPWI

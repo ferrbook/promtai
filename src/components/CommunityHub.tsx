@@ -861,9 +861,6 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
                   ))}
                 </div>
               </div>
-                  ))}
-                </div>
-              </div>
 
               {/* System Prompt View Box */}
               <div className="space-y-2">

@@ -29,6 +29,7 @@ import {
   extractWebsiteData, 
   decodeShareableUrl 
 } from './utils/reverseEngine';
+import { updateDynamicSeoMetaTags } from './utils/dynamicMetaTags';
 import { AlertCircle } from 'lucide-react';
 
 const LANGUAGE_STORAGE_KEY = 'promtai_language';
@@ -146,6 +147,11 @@ export default function App() {
     }
   }, [lang]);
 
+  // Dynamic SEO Meta Tags & SERP Structured Data Updater (Reacts to repoData, websiteData, & lang)
+  useEffect(() => {
+    updateDynamicSeoMetaTags(repoData, websiteData, lang);
+  }, [repoData, websiteData, lang]);
+
   // Check URL Hash & Query on initial mount for zero-server shared state
   useEffect(() => {
     try {
@@ -172,10 +178,20 @@ export default function App() {
         return;
       }
 
-      // Check query param ?url=
+      // Check query param ?repo= or ?url=
       const params = new URLSearchParams(window.location.search);
+      const queryRepo = params.get('repo');
       const queryUrl = params.get('url');
-      if (queryUrl) {
+
+      if (queryRepo) {
+        let repoFullUrl = queryRepo;
+        if (!repoFullUrl.startsWith('http')) {
+          repoFullUrl = `https://github.com/${queryRepo.replace(/^\/+/, '')}`;
+        }
+        setInputUrl(repoFullUrl);
+        setMode('codebase');
+        handleSubmit(repoFullUrl, 'original');
+      } else if (queryUrl) {
         setInputUrl(queryUrl);
         if (queryUrl.includes('github.com')) {
           setMode('codebase');
@@ -325,7 +341,7 @@ export default function App() {
           />
         )}
 
-        {/* Hostinger Affiliate Section */}
+        {/* Hostinger & Bolt Affiliate Section */}
         <HostingerBanner lang={lang} />
       </main>
 
@@ -380,6 +396,7 @@ export default function App() {
         onClose={() => setLegalModalType(null)}
         lang={lang}
         onSelectHistoryItem={handleSelectHistoryItem}
+        onNavigate={(modalType) => setLegalModalType(modalType)}
       />
 
       {/* Footer */}

@@ -1,0 +1,169 @@
+# 🏛️ promtai Clean-Room Architecture Blueprint
+
+> **Project:** `react-example`  
+> **Generated:** 2026-08-27 via `promtai-cli` (Clean-Room Protocol v2.0)  
+> **Target Models:** Cursor AI, Claude 3.5 Sonnet, GitHub Copilot, OpenAI GPT-4o, DeepSeek  
+> **Platform Grounding:** [https://promtai.com](https://promtai.com)
+
+---
+
+## 1. Executive Architecture Overview
+
+- **Primary Framework:** React + Vite SPA
+- **Language / Typing:** TypeScript (Strict Mode)
+- **Styling Paradigm:** Tailwind CSS
+- **Total Scanned Files:** 57 files across 10 directories
+- **Detected Capabilities:** Lucide React Icons
+
+---
+
+## 2. High-Level Directory & File Structure
+
+```text
+├── 📄 .env.example
+├── 📄 .gitignore
+├── 📄 CONTRIBUTING.md
+├── 📄 README.md
+├── 📄 SECURITY.md
+├── 📁 assets/
+│   └── 📁 .aistudio/
+│       └── 📄 .gitignore
+├── 📁 cli/
+│   ├── 📄 README.md
+│   ├── 📁 bin/
+│   │   └── 📄 promtai.js
+│   └── 📄 package.json
+├── 📄 index.html
+├── 📄 metadata.json
+├── 📄 package.json
+├── 📁 public/
+│   ├── 📄 keywords.json
+│   ├── 📄 llms-full.txt
+│   ├── 📄 llms.txt
+│   ├── 📄 logo.svg
+│   ├── 📄 manifest.json
+│   ├── 📄 robots.txt
+│   ├── 📄 sitemap.xml
+│   └── 📄 sw.js
+├── 📄 server.ts
+├── 📁 src/
+│   ├── 📄 App.tsx
+│   ├── 📁 components/
+│   │   ├── 📄 AgentPlanView.tsx
+│   │   ├── 📄 ArchitectureComparison.tsx
+│   │   ├── 📄 ArchitectureFlowchart.tsx
+│   │   ├── 📄 ArchitectureGallery.tsx
+│   │   ├── 📄 CommunityHub.tsx
+│   │   ├── 📄 DeveloperGuideModalContent.tsx
+│   │   ├── 📄 FeaturesModalContent.tsx
+│   │   ├── 📄 Footer.tsx
+│   │   ├── 📄 HealthAuditCard.tsx
+│   │   ├── 📄 HeroSection.tsx
+│   │   ├── 📄 HostingerBanner.tsx
+│   │   ├── 📄 InstallAppModal.tsx
+│   │   ├── 📄 LegalModal.tsx
+│   │   ├── 📄 Logo.tsx
+│   │   ├── 📄 Navbar.tsx
+│   │   ├── 📄 OfflineIndicator.tsx
+│   │   ├── 📄 PlatformFeatures.tsx
+│   │   ├── 📄 PromptOutputView.tsx
+│   │   ├── 📄 PromptRefiner.tsx
+│   │   ├── 📄 QuickSettingsModal.tsx
+│   │   ├── 📄 RunLocalModal.tsx
+│   │   ├── 📄 ScreenshotUploader.tsx
+│   │   ├── 📄 SitemapModalContent.tsx
+│   │   └── 📄 TypeScriptSchemaView.tsx
+│   ├── 📁 data/
+│   │   └── 📄 communityBoilerplates.ts
+│   ├── 📄 index.css
+│   ├── 📄 main.tsx
+│   ├── 📄 serviceWorkerRegistration.ts
+│   ├── 📁 services/
+│   │   └── 📄 sitemapGenerator.ts
+│   ├── 📄 types.ts
+│   └── 📁 utils/
+│       ├── 📄 reverseEngine.ts
+│       └── 📄 translations.ts
+├── 📄 tsconfig.json
+├── 📄 vercel.json
+└── 📄 vite.config.ts
+
+```
+
+---
+
+## 3. Clean-Room Invariant Rules
+
+When synthesizing or extending code for this project, AI agents MUST follow these Clean-Room directives:
+1. **100% Original Implementation:** Do NOT replicate proprietary code line-by-line; synthesize clean abstractions from design tokens and data contracts.
+2. **Strict Type Contracts:** All shared state, API endpoints, and domain models MUST have explicit TypeScript types or Zod schemas.
+3. **Anti-Slop Visual Standards:**
+   - No arbitrary purple-to-blue gradients or glowing shadows.
+   - Maintain mathematical padding hierarchy (outer padding >= inner padding).
+   - Ensure touch targets are at least 44px on mobile viewports.
+4. **Zero-Server & Privacy First:** Sensitive secrets must remain exclusively in server environment files (`.env.example`) and never leak to client bundles.
+
+---
+
+## 4. Multi-Agent Rule Configs
+
+### 🎯 For Cursor Editor (`.cursorrules`)
+```markdown
+# Cursor Rules for react-example
+- Framework: React + Vite SPA
+- Language: TypeScript (Strict Mode)
+- Prefer concise, modular functional components with strict TypeScript types.
+- Avoid introducing unrequested dependencies.
+- Ensure all exported functions have explicit parameter and return types.
+```
+
+### 🧠 For Anthropic Claude 3.5 Sonnet (`CLAUDE.md`)
+```markdown
+# CLAUDE.md Instructions for react-example
+## Architecture Commands
+- Dev Server: npm run dev
+- Production Build: npm run build
+- Lint / Typecheck: npm run lint / tsc --noEmit
+
+## Code Guidelines
+- Follow Clean-Room modular design.
+- Enforce strict error handling across all async I/O bridges.
+```
+
+### 🤖 For Autonomous Agents (`AGENTS.md`)
+```markdown
+# Autonomous Agent Protocol
+1. Read existing project file tree before performing edits.
+2. Maintain single-responsibility principle for every component.
+3. Validate compilation via build/lint steps before concluding tasks.
+```
+
+---
+
+## 5. Domain Type Schema Starter
+
+```typescript
+/**
+ * Core Domain Interfaces synthesized by promtai
+ */
+
+export interface AppConfig {
+  projectName: string;
+  version: string;
+  environment: 'development' | 'staging' | 'production';
+  features: Record<string, boolean>;
+}
+
+export interface UserSession {
+  id: string;
+  role: 'admin' | 'developer' | 'viewer';
+  createdAt: number;
+}
+
+export type ApiResponse<T> = 
+  | { success: true; data: T; timestamp: number }
+  | { success: false; error: string; code?: number };
+```
+
+---
+*Blueprint automatically generated by **[promtai-cli](https://promtai.com)**. 100% Free & Open Source.*

@@ -19,31 +19,39 @@ import {
   Play,
   Copy,
   Check,
-  Code2
+  Code2,
+  Network,
+  BookOpen
 } from 'lucide-react';
 import { LegalModalType, LanguageType, SavedHistoryItem } from '../types';
 import { translations } from '../utils/translations';
 import { getAnalysisHistory, clearAnalysisHistory } from '../utils/reverseEngine';
+import { FeaturesModalContent } from './FeaturesModalContent';
+import { SitemapModalContent } from './SitemapModalContent';
+import { DeveloperGuideModalContent } from './DeveloperGuideModalContent';
 
 interface LegalModalProps {
   type: LegalModalType;
   onClose: () => void;
   lang: LanguageType;
   onSelectHistoryItem?: (item: SavedHistoryItem) => void;
+  onNavigate?: (type: LegalModalType) => void;
 }
 
 export const LegalModal: React.FC<LegalModalProps> = ({ 
   type, 
   onClose, 
   lang,
-  onSelectHistoryItem 
+  onSelectHistoryItem,
+  onNavigate
 }) => {
+  const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
+  const [activeCodeSnippet, setActiveCodeSnippet] = useState('react');
+
   if (!type) return null;
 
   const t = translations[lang];
   const historyItems = type === 'history' ? getAnalysisHistory() : [];
-  const [copiedBookmarklet, setCopiedBookmarklet] = useState(false);
-  const [activeCodeSnippet, setActiveCodeSnippet] = useState('react');
 
   const bookmarkletCode = `javascript:(function(){var url=window.location.href;if(url.indexOf('github.com')!==-1){window.open('https://promtai.com/?url='+encodeURIComponent(url),'_blank');}else{alert('Please run on any GitHub repository page.');}})();`;
 
@@ -91,26 +99,32 @@ injectPromtaiBtn();
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className={`bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-2xl w-full ${
+        type === 'sitemap' || type === 'guide' || type === 'features' ? 'max-w-3xl' : 'max-w-xl'
+      } max-h-[90vh] sm:max-h-[85vh] flex flex-col shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] overflow-hidden`}>
         
         {/* Modal Header */}
-        <div className="p-5 border-b-2 border-slate-900 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center space-x-3 rtl:space-x-reverse">
-            <div className="p-2 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-300 dark:border-slate-700">
-              {type === 'faq' && <HelpCircle className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'about' && <Info className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'privacy' && <Lock className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'terms' && <FileText className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'disclaimer' && <ShieldCheck className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'cleanroom' && <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
-              {type === 'hostinger' && <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />}
-              {type === 'license' && <FileText className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'history' && <History className="w-5 h-5 text-slate-900 dark:text-white" />}
-              {type === 'extension' && <Chrome className="w-5 h-5 text-blue-600 dark:text-blue-400" />}
-              {type === 'sandbox' && <Play className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />}
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div className="flex items-center space-x-2.5 rtl:space-x-reverse">
+            <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-slate-300 dark:border-slate-700 shrink-0">
+              {type === 'faq' && <HelpCircle className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'about' && <Info className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'privacy' && <Lock className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'terms' && <FileText className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'disclaimer' && <ShieldCheck className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'cleanroom' && <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
+              {type === 'hostinger' && <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />}
+              {type === 'bolt' && <Sparkles className="w-4 h-4 text-amber-500 dark:text-amber-400" />}
+              {type === 'features' && <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
+              {type === 'license' && <FileText className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'history' && <History className="w-4 h-4 text-slate-900 dark:text-white" />}
+              {type === 'extension' && <Chrome className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
+              {type === 'sandbox' && <Play className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />}
+              {type === 'sitemap' && <Network className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
+              {type === 'guide' && <BookOpen className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />}
             </div>
-            <h3 className="text-lg font-extrabold text-slate-950 dark:text-white">
+            <h3 className="text-base font-extrabold text-slate-950 dark:text-white">
               {type === 'faq' && t.faqTitle}
               {type === 'about' && t.aboutTitle}
               {type === 'privacy' && t.privacyTitle}
@@ -119,6 +133,10 @@ injectPromtaiBtn();
               {type === 'cleanroom' && t.cleanRoomModalTitle}
               {type === 'license' && t.licensesTitle}
               {type === 'hostinger' && t.hostingerPromoHeader}
+              {type === 'bolt' && (lang === 'ar' ? 'عرض بولت الحصري (Bolt.new) بخصم 20%' : 'Bolt.new Exclusive 20% Discount')}
+              {type === 'features' && (lang === 'ar' ? 'مميزات المنصة والحلول المعمارية' : 'Platform Features & Architectural Matrix')}
+              {type === 'sitemap' && (lang === 'ar' ? 'خريطة الموقع والفهرس الشامل' : 'Platform Architecture Sitemap')}
+              {type === 'guide' && (lang === 'ar' ? 'إرشادات المطورين وهندسة البرومبتات' : 'Developer Guidelines & 20 Best Practices')}
               {type === 'history' && t.historyTitle}
               {type === 'extension' && t.extensionModalTitle}
               {type === 'sandbox' && t.sandboxTitle}
@@ -127,9 +145,9 @@ injectPromtaiBtn();
 
           <button
             onClick={onClose}
-            className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition"
+            className="p-1.5 text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
@@ -207,35 +225,38 @@ injectPromtaiBtn();
                 </h4>
                 <p className="text-emerald-900 text-xs sm:text-sm">
                   {lang === 'ar'
-                    ? 'شغّل الكود المولّد مباشرة في المتصفح أو افتحه في منصة StackBlitz السحابية بدون أي تنصيب محلي.'
-                    : 'Run and test the generated clean-room boilerplate live in browser or launch instantly inside StackBlitz.'}
+                    ? 'شغّل الكود المولّد مباشرة في المتصفح أو افتحه في منصة Bolt.new السحابية مع خصم 20% لمدة 3 أشهر بدون أي تنصيب محلي.'
+                    : 'Run and test the generated clean-room boilerplate live in browser or launch instantly inside Bolt.new with 20% off for 3 months.'}
                 </p>
               </div>
 
-              {/* StackBlitz & CodeSandbox Actions */}
+              {/* Bolt.new & Interactive Sandboxes */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
-                  href="https://stackblitz.com/fork/react-ts"
+                  href="https://bolt.cello.so/DYqpCIdIPWI"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 bg-slate-950 hover:bg-slate-800 text-white rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] flex items-center justify-between transition"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-black text-sm text-amber-300">⚡ StackBlitz Playground</div>
-                    <div className="text-[11px] text-slate-400">Vite 6 + React 19 + Tailwind v4</div>
+                    <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                      <span className="font-black text-sm text-amber-300">⚡ Bolt.new AI IDE</span>
+                      <span className="text-[9px] font-mono bg-amber-400 text-slate-950 px-1 py-0.2 rounded font-extrabold">20% OFF</span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">Sign up free & get 20% off 3 months</div>
                   </div>
-                  <ExternalLink className="w-4 h-4 text-white" />
+                  <ExternalLink className="w-4 h-4 text-amber-300" />
                 </a>
 
                 <a
-                  href="https://codesandbox.io/s/react-typescript"
+                  href="https://bolt.cello.so/DYqpCIdIPWI"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 bg-white hover:bg-slate-50 text-slate-950 rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] flex items-center justify-between transition"
                 >
                   <div className="space-y-0.5">
-                    <div className="font-black text-sm text-indigo-700">📦 CodeSandbox Container</div>
-                    <div className="text-[11px] text-slate-500">TypeScript Node.js Environment</div>
+                    <div className="font-black text-sm text-indigo-700">🚀 Build on Bolt Container</div>
+                    <div className="text-[11px] text-slate-500">In-Browser Node.js Fullstack Engine</div>
                   </div>
                   <ExternalLink className="w-4 h-4 text-slate-900" />
                 </a>
@@ -440,6 +461,70 @@ in the Software without restriction...`}
                 </a>
               </div>
             </div>
+          )}
+
+          {/* Bolt.new Modal */}
+          {type === 'bolt' && (
+            <div className="space-y-4">
+              <div className="p-4 bg-amber-50 rounded-xl border border-amber-300 space-y-2">
+                <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                  <Sparkles className="w-5 h-5 text-amber-600" />
+                  <h4 className="font-bold text-amber-950 text-base">
+                    {lang === 'ar' ? 'عرض بولت (Bolt.new) بخصم 20% لمدة 3 أشهر' : 'Bolt.new Exclusive 20% Discount (3 Months)'}
+                  </h4>
+                </div>
+                <p className="text-amber-900 text-xs sm:text-sm leading-relaxed">
+                  {lang === 'ar'
+                    ? 'سجل مجاناً في منصة Bolt.new الرائدة لتطوير تطبيقات الويب السحابية بالكامل داخل المتصفح، واحصل على خصم 20% لمدة 3 أشهر.'
+                    : 'Sign up for free and get 20% off for 3 months on Bolt.new, the world-leading in-browser AI development environment.'}
+                </p>
+              </div>
+
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2 text-xs text-slate-700">
+                <div className="font-bold text-slate-900 text-sm">{lang === 'ar' ? 'مميزات Bolt.new للمطورين:' : 'Bolt.new Highlights:'}</div>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>{lang === 'ar' ? 'بيئة تشغيل Node.js كاملة داخل المتصفح (WebContainers)' : 'Full Node.js environment directly in your browser'}</li>
+                  <li>{lang === 'ar' ? 'توليد وتعديل وتشغيل كود الـ Fullstack فورياً' : 'Prompt-driven fullstack application prototyping'}</li>
+                  <li>{lang === 'ar' ? 'نشر فوري بنقرة واحدة على Netlify و Cloudflare' : '1-click deployment to global edge networks'}</li>
+                </ul>
+              </div>
+
+              <div className="pt-2 flex justify-center">
+                <a
+                  href="https://bolt.cello.so/DYqpCIdIPWI"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl border-2 border-slate-900 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] flex items-center space-x-2 rtl:space-x-reverse transition active:translate-x-[2px] active:translate-y-[2px]"
+                >
+                  <span>{lang === 'ar' ? 'سجّل في Bolt بخصم 20%' : 'Claim 20% Off on Bolt.new'}</span>
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* Features Modal */}
+          {type === 'features' && (
+            <FeaturesModalContent lang={lang} />
+          )}
+
+          {/* Sitemap Modal */}
+          {type === 'sitemap' && (
+            <SitemapModalContent 
+              lang={lang} 
+              onNavigate={(targetType) => {
+                if (targetType === null) {
+                  onClose();
+                } else if (onNavigate) {
+                  onNavigate(targetType);
+                }
+              }} 
+            />
+          )}
+
+          {/* Developer Guide & 20 FAQs Modal */}
+          {type === 'guide' && (
+            <DeveloperGuideModalContent lang={lang} />
           )}
 
         </div>

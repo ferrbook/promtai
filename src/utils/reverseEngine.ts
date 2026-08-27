@@ -12,7 +12,9 @@ import {
   AgentPhaseStep,
   ArchitectureDiagramData,
   TypescriptSchemaExport,
-  ComparisonResult
+  ComparisonResult,
+  MicroContextChunk,
+  MonorepoStructure
 } from '../types';
 
 export const SAMPLE_REPOS: SampleRepo[] = [
@@ -588,6 +590,404 @@ export type ${cleanTitle}Input = z.infer<typeof ${cleanTitle}ItemSchema>;
   };
 }
 
+// Monorepo & Large Project Structure Detector
+export function detectMonorepoStructure(
+  treeFiles: string[] = [],
+  dependencies: Record<string, string> = {}
+): MonorepoStructure {
+  const isTurbo = treeFiles.some(f => f.includes('turbo.json')) || Object.keys(dependencies).some(d => d.toLowerCase().includes('turbo'));
+  const isNx = treeFiles.some(f => f.includes('nx.json')) || Object.keys(dependencies).some(d => d.toLowerCase().includes('nx'));
+  const isPnpm = treeFiles.some(f => f.includes('pnpm-workspace.yaml'));
+  const isLerna = treeFiles.some(f => f.includes('lerna.json'));
+
+  const packagesFound = treeFiles.filter(f => f.startsWith('packages/') || f.includes('/packages/'));
+  const appsFound = treeFiles.filter(f => f.startsWith('apps/') || f.includes('/apps/'));
+
+  const isMonorepo = isTurbo || isNx || isPnpm || isLerna || packagesFound.length > 0 || appsFound.length > 0;
+
+  let monorepoTool: MonorepoStructure['monorepoTool'] = undefined;
+  if (isTurbo) monorepoTool = 'Turborepo';
+  else if (isNx) monorepoTool = 'Nx';
+  else if (isPnpm) monorepoTool = 'pnpm Workspaces';
+  else if (isLerna) monorepoTool = 'Lerna';
+  else if (isMonorepo) monorepoTool = 'Multi-Package';
+
+  // Extract distinct package names from treeFiles if present
+  const extractedPackageDirs = new Set<string>();
+  packagesFound.forEach(f => {
+    const parts = f.split('/');
+    if (parts.length >= 2) {
+      extractedPackageDirs.add(`packages/${parts[1]}`);
+    }
+  });
+
+  const extractedAppDirs = new Set<string>();
+  appsFound.forEach(f => {
+    const parts = f.split('/');
+    if (parts.length >= 2) {
+      extractedAppDirs.add(`apps/${parts[1]}`);
+    }
+  });
+
+  const packages: MonorepoStructure['packages'] = extractedPackageDirs.size > 0 
+    ? Array.from(extractedPackageDirs).map(p => ({
+        name: `@core/${p.replace('packages/', '')}`,
+        path: p,
+        role: p.includes('ui') ? 'Design System & Component Library' : p.includes('types') ? 'Shared Domain Types' : p.includes('db') ? 'Database Clients & Schema' : 'Shared Domain Logic'
+      }))
+    : [
+        { name: '@core/ui', path: 'packages/ui', role: 'Shared Design System & Components' },
+        { name: '@core/types', path: 'packages/types', role: 'Shared TypeScript Domain Types & Zod Schemas' },
+        { name: '@core/db', path: 'packages/db', role: 'Database Clients, Migrations & ORM' },
+        { name: '@core/auth', path: 'packages/auth', role: 'Authentication & Session Guards' },
+      ];
+
+  const apps: MonorepoStructure['apps'] = extractedAppDirs.size > 0
+    ? Array.from(extractedAppDirs).map(a => ({
+        name: a.replace('apps/', ''),
+        path: a,
+        role: a.includes('api') || a.includes('server') ? 'Backend HTTP / WebSocket Services' : 'Primary End-User Dashboard & UI'
+      }))
+    : [
+        { name: 'web-app', path: 'apps/web', role: 'Primary End-User Dashboard & UI' },
+        { name: 'api-server', path: 'apps/api', role: 'Backend HTTP / WebSocket Services' },
+      ];
+
+  return {
+    isMonorepo,
+    monorepoTool,
+    packages,
+    apps,
+  };
+}
+
+// Micro-Context Chunking Generator for Monorepos & Large Codebases
+export function generateMonorepoMicroChunks(
+  domainTitle: string,
+  stack: string[],
+  treeFiles: string[],
+  selectedFeature: string = 'Core Dashboard Module (/apps/web)'
+): MicroContextChunk[] {
+  const cleanName = domainTitle.replace(/[^a-zA-Z0-9]/g, '');
+  const primaryStack = stack[0] || 'React 19';
+  const stackSummary = stack.slice(0, 4).join(', ') || 'React 19, TypeScript, Tailwind CSS v4';
+
+  // Discover detected submodules dynamically from treeFiles
+  const discoveredSubmodules: string[] = [];
+  treeFiles.forEach(file => {
+    if (file.startsWith('apps/') || file.startsWith('packages/')) {
+      const parts = file.split('/');
+      if (parts.length >= 2) {
+        const sub = `${parts[0]}/${parts[1]}`;
+        if (!discoveredSubmodules.includes(sub)) discoveredSubmodules.push(sub);
+      }
+    } else if (file.startsWith('src/')) {
+      const parts = file.split('/');
+      if (parts.length >= 3) {
+        const sub = `${parts[0]}/${parts[1]}`;
+        if (!discoveredSubmodules.includes(sub)) discoveredSubmodules.push(sub);
+      }
+    }
+  });
+
+  const submodulesList = discoveredSubmodules.length > 0 
+    ? discoveredSubmodules.map(s => `${s.split('/').pop()?.toUpperCase() || 'Module'} (${s})`)
+    : [
+        'Core Dashboard Module (/apps/web)',
+        'Authentication & Session Guard (/packages/auth)',
+        'Shared Data Table & Filters (/packages/ui)',
+        'Database Connector & Migrations (/packages/db)',
+        'Settings & User Preferences (/apps/web/settings)',
+        'Billing & Subscription Workflows (/features/billing)',
+      ];
+
+  const chunk1Prompt = `# ⚡ CONTEXT CHUNK [1/5]: STEP 1: CORE ARCHITECTURE & INVARIANT TOPOLOGY
+**Target Architecture:** ${domainTitle}
+**Core Stack:** ${stackSummary}
+**Protocol:** Clean-Room Isolation Protocol v2.0
+**Chunk Phase:** Step 1: Core Foundation & Topology Primer
+
+## 🎯 INSTRUCTION TO AI MODEL:
+You are acting as the Principal Software Architect for \`${domainTitle}\`.
+This is **STEP 1 OF 5 (Core Topology Phase)**.
+Your objective in this step is to lock the invariant architectural topology, design system tokens, and client-side boundaries into your active memory.
+⚠️ **CRITICAL: DO NOT OUTPUT ANY UI OR FEATURE CODE YET.** 
+Simply acknowledge that you have stored these architectural invariants and are ready for Step 2 (API & Contracts).
+
+### 1. Architectural Invariants
+- 100% Original Implementation: Never copy proprietary snippets verbatim.
+- Zero-Server Privacy: Client-side local computation, URL state encoding, and LocalStorage caching.
+- Design Rules: High-contrast light/dark canvas, 2px borders (#0F172A), 16px outer container padding, 44px mobile touch targets.
+
+### 2. Workspace Monorepo / Directory Hierarchy
+- \`packages/types/\` -> Strict TypeScript interfaces & Zod validation boundaries.
+- \`packages/ui/\` -> Reusable atomic buttons, inputs, dialogs, badges (Tailwind CSS).
+- \`packages/state/\` -> Reactive atomic store with optimistic update rollback.
+- \`apps/web/\` -> Primary application shell, layout wrappers, and feature views.
+
+*Please respond with a brief 1-line acknowledgment confirming you have primed Step 1 (Core).*`;
+
+  const chunk2Prompt = `# ⚡ CONTEXT CHUNK [2/5]: STEP 2: API, ROUTE CONTRACTS & DOMAIN TYPES
+**Target Architecture:** ${domainTitle}
+**Prerequisite:** Step 1 (Core Foundation Initialized)
+**Chunk Phase:** Step 2: API & Data Contracts
+
+## 🎯 INSTRUCTION TO AI MODEL:
+This is **STEP 2 OF 5 (API, Schemas & Type Safety Phase)**.
+Now that your mental model is primed with the topology, declare the full domain interfaces, DTOs, API contracts, and runtime Zod validation schemas.
+⚠️ **CRITICAL: DO NOT GENERATE UI COMPONENTS YET.**
+
+### Domain Interfaces (\`packages/types/src/index.ts\`)
+\`\`\`typescript
+export type EntityId = string;
+export type ISO8601Timestamp = string;
+
+export enum ${cleanName}Status {
+  DRAFT = 'DRAFT',
+  ACTIVE = 'ACTIVE',
+  PENDING = 'PENDING',
+  COMPLETED = 'COMPLETED',
+  ARCHIVED = 'ARCHIVED',
+}
+
+export interface ${cleanName}Item {
+  id: EntityId;
+  title: string;
+  slug: string;
+  description?: string;
+  status: ${cleanName}Status;
+  priority: 'low' | 'medium' | 'high' | 'urgent';
+  tags: string[];
+  metadata: Record<string, unknown>;
+  createdAt: ISO8601Timestamp;
+  updatedAt: ISO8601Timestamp;
+}
+
+export interface ${cleanName}FilterParams {
+  search?: string;
+  status?: ${cleanName}Status;
+  sortBy?: 'createdAt' | 'title' | 'priority';
+  sortOrder?: 'asc' | 'desc';
+}
+
+export type ApiResponse<T> = 
+  | { success: true; data: T; timestamp: number }
+  | { success: false; error: string; code?: number };
+\`\`\`
+
+### Runtime Zod Validation Schemas
+\`\`\`typescript
+import { z } from 'zod';
+
+export const ${cleanName}ItemSchema = z.object({
+  id: z.string().uuid().or(z.string().min(1)),
+  title: z.string().min(1, 'Title is required').max(120),
+  slug: z.string().min(1),
+  description: z.string().optional(),
+  status: z.nativeEnum(${cleanName}Status),
+  priority: z.enum(['low', 'medium', 'high', 'urgent']),
+  tags: z.array(z.string()).default([]),
+  metadata: z.record(z.unknown()).default({}),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+});
+
+export type ${cleanName}Input = z.infer<typeof ${cleanName}ItemSchema>;
+\`\`\`
+
+*Confirm that API contracts and Zod schemas are locked in and ready for Step 3 (State Engine).*`;
+
+  const chunk3Prompt = `# ⚡ CONTEXT CHUNK [3/5]: STEP 3: STATE ENGINE & OPTIMISTIC SYNC
+**Target Architecture:** ${domainTitle}
+**Prerequisites:** Step 1 (Core) & Step 2 (API & Contracts)
+**Chunk Phase:** Step 3: State & Sync Engine
+
+## 🎯 INSTRUCTION TO AI MODEL:
+This is **STEP 3 OF 5 (State Pipeline Phase)**.
+Using the domain types and Zod schemas from Step 2, implement the client-side state store and optimistic mutation handlers.
+⚠️ **CRITICAL: DO NOT WRITE FULL PAGE VIEWS YET.**
+
+### State Store Specification (\`packages/state/src/useStore.ts\`)
+\`\`\`typescript
+import { ${cleanName}Item, ${cleanName}Status, ${cleanName}FilterParams } from '@core/types';
+
+export interface ${cleanName}StoreState {
+  items: ${cleanName}Item[];
+  filter: ${cleanName}FilterParams;
+  isLoading: boolean;
+  error: string | null;
+  
+  // Optimistic Mutations
+  addItem: (item: Omit<${cleanName}Item, 'id' | 'createdAt' | 'updatedAt'>) => void;
+  updateItem: (id: string, patch: Partial<${cleanName}Item>) => void;
+  deleteItem: (id: string) => void;
+  setStatus: (id: string, status: ${cleanName}Status) => void;
+  setFilter: (patch: Partial<${cleanName}FilterParams>) => void;
+  resetAll: () => void;
+}
+\`\`\`
+
+- Implement atomic state updates with local cache rollback on failure.
+- Auto-persist state changes immutably to LocalStorage.
+- Provide typed hooks \`use${cleanName}Store\` and \`use${cleanName}Actions\`.
+
+*Confirm state engine implementation is complete and ready for Step 4 (Target UI).*`;
+
+  const chunk4Prompt = `# ⚡ CONTEXT CHUNK [4/5]: STEP 4: UI COMPONENTS & TARGET FEATURE SUBMODULES
+**Target Architecture:** ${domainTitle}
+**Target Feature / Submodule:** \`${selectedFeature}\`
+**Prerequisites:** Step 1 (Core), Step 2 (API/Contracts), Step 3 (State Engine)
+**Chunk Phase:** Step 4: UI & Target Modules
+
+## 🎯 INSTRUCTION TO AI MODEL:
+This is **STEP 4 OF 5 (Target UI & Feature Synthesis)**.
+Now inject and synthesize the full, production-ready code for the isolated submodule:
+👉 **\`${selectedFeature}\`**
+
+Because your memory is already primed with the Core, Types, and State from Steps 1-3, do NOT repeat type definitions. Generate ONLY the clean, fully functional component and view logic for this module.
+
+### Functional Requirements for \`${selectedFeature}\`:
+1. **Interactive Controls:** Search bar with debounce, filter pills (All, Active, Completed), sorting selector, and responsive action dialogs.
+2. **Complete Event Handlers:** Every button, row click, toggle, and input MUST have a working handler wired to the state actions from Step 3. Zero empty stubs (\`onClick={() => {}}\` is forbidden).
+3. **Accessibility & Design:** WCAG AAA contrast, 2px borders, 44px min-touch targets, keyboard shortcuts (Esc to close, Enter to submit).
+4. **Optimistic Feedback:** Instant UI update animations with subtle status badges.
+
+Generate the complete, fully functioning code for \`${selectedFeature}\`.`;
+
+  const chunk5Prompt = `# ⚡ CONTEXT CHUNK [5/5]: STEP 5: VERIFICATION & INTEGRATION TEST HARNESS
+**Target Architecture:** ${domainTitle}
+**Prerequisites:** All Chunks (Steps 1 to 4 Complete)
+**Chunk Phase:** Step 5: Harness & Verification
+
+## 🎯 INSTRUCTION TO AI MODEL:
+This is **STEP 5 OF 5 (Final Integration & Quality Gate)**.
+Assemble the application entry point (\`App.tsx\`), top-level layout shell, and validation test harness.
+
+### 1. Master Application Assembler (\`apps/web/src/App.tsx\`)
+- Mounts Navbar, Header, the synthesized \`${selectedFeature}\` from Step 4, and State Error Boundary.
+- Handles responsive viewport switching (mobile, tablet, desktop) and direction (LTR/RTL).
+
+### 2. Strict Verification & Compiler Gate
+\`\`\`bash
+# 1. Typecheck: Must pass with ZERO warnings
+tsc --noEmit
+
+# 2. Production Build: Must output clean static bundle
+npm run build
+\`\`\`
+
+- [ ] All imports from \`@core/types\`, \`@core/ui\`, and \`@core/state\` resolve cleanly.
+- [ ] No \`any\` types or missing prop interfaces.
+- [ ] 100% Clean-Room compliance verified.
+
+Generate the final integration shell and mount code.`;
+
+  return [
+    {
+      id: 'chunk-1',
+      stepNumber: 1,
+      totalSteps: 5,
+      phaseKey: 'core',
+      phaseTitle: {
+        en: 'Step 1: Core Architecture & Invariant Topology',
+        ar: 'الخطوة 1: معمارية النواة والهيكلية (Core)'
+      },
+      phaseSubtitle: {
+        en: 'Primes the AI model with directory topology and clean-room invariants without token bloat.',
+        ar: 'يهيئ عقل النموذج لمعمارية الـ Core والقواعد المعمارية دون إغراق ذاكرة السياق.'
+      },
+      purpose: {
+        en: 'Initializes model memory with boundaries, design tokens, and package structure before writing code.',
+        ar: 'تثبيت حدود النظام وتوكنز التصميم وهيكلة الحزم في ذاكرة النموذج قبل كتابة أي كود.'
+      },
+      estimatedTokens: 380,
+      prompt: chunk1Prompt,
+    },
+    {
+      id: 'chunk-2',
+      stepNumber: 2,
+      totalSteps: 5,
+      phaseKey: 'contracts',
+      phaseTitle: {
+        en: 'Step 2: API, Route Contracts & Domain Types',
+        ar: 'الخطوة 2: مسارات الـ API وعقود البيانات (API)'
+      },
+      phaseSubtitle: {
+        en: 'Generates strict TypeScript interfaces, API contracts, DTOs, and runtime Zod validation boundaries.',
+        ar: 'توليد مسارات الـ API وعقود البيانات ومخططات التحقق Zod ونماذج DTOs بدقة تامة.'
+      },
+      purpose: {
+        en: 'Locks in domain schemas, endpoint contracts, and runtime validation before implementing UI or state.',
+        ar: 'تأمين سلامة عقود الـ API والأنواع والتحقق من المدخلات قبل برمجة الواجهات والحالة.'
+      },
+      estimatedTokens: 520,
+      prompt: chunk2Prompt,
+    },
+    {
+      id: 'chunk-3',
+      stepNumber: 3,
+      totalSteps: 5,
+      phaseKey: 'state',
+      phaseTitle: {
+        en: 'Step 3: State Engine & Optimistic Sync Pipeline',
+        ar: 'الخطوة 3: إدارة الحالة والمزامنة (State)'
+      },
+      phaseSubtitle: {
+        en: 'Establishes reactive atomic stores, local persistence cache, and action dispatchers.',
+        ar: 'بناء متجر الحالة الذري والتحديثات التفاؤلية والتخزين المحلي دون خوادم.'
+      },
+      purpose: {
+        en: 'Wires business state mutations and rollback handlers independently of presentation views.',
+        ar: 'ربط عمليات الحالة ومنطق التراجع بمعزل تام عن تعقيدات الواجهات.'
+      },
+      estimatedTokens: 490,
+      prompt: chunk3Prompt,
+    },
+    {
+      id: 'chunk-4',
+      stepNumber: 4,
+      totalSteps: 5,
+      phaseKey: 'features',
+      phaseTitle: {
+        en: 'Step 4: UI Components & Target Submodules',
+        ar: 'الخطوة 4: واجهات ومكونات الميزة (UI)'
+      },
+      phaseSubtitle: {
+        en: `Generates 100% production UI code for '${selectedFeature}' referencing primed context.`,
+        ar: `حقن وبرمجة مكونات وواجهات الميزة '${selectedFeature}' بالاعتماد على سياق الخطوات السابقة.`
+      },
+      purpose: {
+        en: 'Synthesizes targeted UI and component logic without re-explaining global architecture.',
+        ar: 'توليد واجهات ومكونات الميزة المطلوبة فقط بأقصى كفاءة ودقة وبدون تكرار المعمارية.'
+      },
+      estimatedTokens: 620,
+      targetModule: selectedFeature,
+      submodules: submodulesList,
+      prompt: chunk4Prompt,
+    },
+    {
+      id: 'chunk-5',
+      stepNumber: 5,
+      totalSteps: 5,
+      phaseKey: 'harness',
+      phaseTitle: {
+        en: 'Step 5: Verification & Integration Test Harness',
+        ar: 'الخطوة 5: التحقق واختبارات التكامل (Harness)'
+      },
+      phaseSubtitle: {
+        en: 'Assembles top-level App shell, strict typecheck gates, and verification test harness.',
+        ar: 'تجميع الهيكل النهائي للتطبيق وبوابات الفحص والتحقق من خلو الأخطاء.'
+      },
+      purpose: {
+        en: 'Validates complete system compilation (tsc --noEmit) and produces working final entry point.',
+        ar: 'التحقق الشامل من نجاح البناء وتكامل كافة الخطوات في تطبيق متناسق.'
+      },
+      estimatedTokens: 410,
+      prompt: chunk5Prompt,
+    }
+  ];
+}
+
 // 5. Architecture Inspection Factory
 export function generateArchitectureInspection(
   stack: string[], 
@@ -624,6 +1024,8 @@ export function generateArchitectureInspection(
   const agentPlan = generateAgentPlan(domainTitle, stack);
   const diagramData = generateArchitectureDiagram(domainTitle, stack);
   const schemaExport = generateTypeScriptSchemas(domainTitle);
+  const monorepoInfo = detectMonorepoStructure(treeFiles);
+  const microChunks = generateMonorepoMicroChunks(domainTitle, stack, treeFiles);
 
   return {
     designTokens,
@@ -646,6 +1048,8 @@ export function generateArchitectureInspection(
     agentPlan,
     diagramData,
     schemaExport,
+    monorepoInfo,
+    microChunks,
   };
 }
 

@@ -20,7 +20,7 @@ interface InstallAppModalProps {
   onClose: () => void;
   lang: LanguageType;
   deferredPrompt: any;
-  onInstallSuccess: () => void;
+  onInstallSuccess?: () => void;
 }
 
 export const InstallAppModal: React.FC<InstallAppModalProps> = ({
@@ -67,7 +67,9 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
           setInstalled(true);
-          onInstallSuccess();
+          if (onInstallSuccess) {
+            onInstallSuccess();
+          }
         }
       } catch (err) {
         console.error('PWA install prompt error:', err);
@@ -84,43 +86,43 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 rtl:right-auto rtl:left-5 p-2 rounded-xl text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          className="absolute top-4 right-4 rtl:right-auto rtl:left-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           aria-label={t.close}
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center space-x-3 rtl:space-x-reverse mb-5">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center text-white border-2 border-slate-900 dark:border-slate-700 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] shrink-0">
+        <div className="flex items-center space-x-3 rtl:space-x-reverse mb-4">
+          <div className="w-8 h-8 rounded-xl bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center text-white border-2 border-slate-900 dark:border-slate-700 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0">
             {device === 'phone' ? (
-              <Smartphone className="w-6 h-6" />
+              <Smartphone className="w-4 h-4" />
             ) : device === 'tablet' ? (
-              <Tablet className="w-6 h-6" />
+              <Tablet className="w-4 h-4" />
             ) : (
-              <Laptop className="w-6 h-6" />
+              <Laptop className="w-4 h-4" />
             )}
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">
               {t.installModalTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {t.installModalSub}
             </p>
           </div>
         </div>
 
         {/* Device Detection Banner */}
-        <div className="mb-6 p-3.5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl flex items-center justify-between">
-          <div className="flex items-center space-x-2 rtl:space-x-reverse text-xs sm:text-sm font-bold text-indigo-950 dark:text-indigo-200">
-            <Sparkles className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+        <div className="mb-4 p-3 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/60 rounded-2xl flex items-center justify-between">
+          <div className="flex items-center space-x-2 rtl:space-x-reverse text-xs font-bold text-indigo-950 dark:text-indigo-200">
+            <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
             <span>
               {device === 'phone'
                 ? t.deviceDetectedPhone
@@ -129,8 +131,8 @@ export const InstallAppModal: React.FC<InstallAppModalProps> = ({
                 : t.deviceDetectedDesktop}
             </span>
           </div>
-          <span className="text-[10px] uppercase tracking-wider font-mono font-bold bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-200 px-2 py-0.5 rounded-md">
-            PWA 2026
+          <span className="text-[9px] uppercase tracking-wider font-mono font-bold bg-indigo-200 dark:bg-indigo-900 text-indigo-900 dark:text-indigo-200 px-1.5 py-0.5 rounded">
+            PWA
           </span>
         </div>
 

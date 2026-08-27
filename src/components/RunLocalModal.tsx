@@ -97,8 +97,10 @@ export const RunLocalModal: React.FC<RunLocalModalProps> = ({
     URL.revokeObjectURL(url);
   };
 
-  const cliCommand = 'npx promtai-cli https://github.com/vercel/next.js --target=cursor';
-  const gitCloneCommand = 'git clone https://github.com/promtai/promtai.git && cd promtai && npm install && npm run dev';
+  const npmInstallCommand = 'npm install -g promtai-cli';
+  const cliRunCommand = 'promtai .';
+  const npxCommand = 'npx promtai-cli .';
+  const gitCloneCommand = 'git clone https://github.com/ferrbook/promtai.git && cd promtai && npm install && npm run dev';
   const dockerCommand = 'docker run -d -p 3000:3000 --name promtai-local promtai/cleanroom:latest';
 
   return (
@@ -108,47 +110,111 @@ export const RunLocalModal: React.FC<RunLocalModalProps> = ({
       onClick={onClose}
     >
       <div 
-        className="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto"
+        className="bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-700 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-[8px_8px_0px_0px_rgba(15,23,42,1)] dark:shadow-[8px_8px_0px_0px_rgba(0,0,0,0.8)] relative max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 rtl:right-auto rtl:left-5 p-2 rounded-xl text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          className="absolute top-4 right-4 rtl:right-auto rtl:left-4 p-1.5 rounded-xl text-slate-400 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           aria-label={t.close}
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
 
         {/* Header */}
-        <div className="flex items-center space-x-3 rtl:space-x-reverse mb-5">
-          <div className="w-12 h-12 rounded-2xl bg-emerald-600 dark:bg-emerald-500 flex items-center justify-center text-white border-2 border-slate-900 dark:border-slate-700 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] shrink-0">
-            <WifiOff className="w-6 h-6" />
+        <div className="flex items-center space-x-3 rtl:space-x-reverse mb-4">
+          <div className="w-8 h-8 rounded-xl bg-emerald-600 dark:bg-emerald-500 flex items-center justify-center text-white border-2 border-slate-900 dark:border-slate-700 shadow-[1.5px_1.5px_0px_0px_rgba(15,23,42,1)] shrink-0">
+            <WifiOff className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white">
+            <h2 className="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">
               {t.runLocalTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {t.runLocalSub}
             </p>
           </div>
         </div>
 
         {/* In-Browser Active Status */}
-        <div className="mb-6 p-4 bg-emerald-50 dark:bg-emerald-950/40 border-2 border-emerald-500 rounded-2xl text-emerald-950 dark:text-emerald-200">
-          <div className="flex items-center space-x-2 rtl:space-x-reverse font-extrabold text-sm mb-1">
-            <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+        <div className="mb-4 p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500 rounded-2xl text-emerald-950 dark:text-emerald-200">
+          <div className="flex items-center space-x-2 rtl:space-x-reverse font-extrabold text-xs mb-0.5">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{t.localEngineStatus}</span>
           </div>
-          <p className="text-xs text-emerald-800 dark:text-emerald-300 leading-relaxed">
+          <p className="text-[11px] text-emerald-800 dark:text-emerald-300 leading-relaxed">
             {t.localEngineDesc}
           </p>
         </div>
 
         {/* Local Run Options Grid */}
-        <div className="space-y-4">
-          {/* Option 1: Standalone Single-File HTML Download */}
+        <div className="space-y-3">
+          {/* Option 1: Official Open-Source CLI */}
+          <div className="p-4 bg-slate-900 border-2 border-emerald-500/80 rounded-2xl shadow-[4px_4px_0px_0px_rgba(16,185,129,0.3)]">
+            <div className="flex items-center justify-between mb-2">
+              <div className="flex items-center space-x-2 rtl:space-x-reverse font-extrabold text-xs sm:text-sm text-white">
+                <Terminal className="w-4 h-4 text-emerald-400" />
+                <span>{lang === 'ar' ? 'أداة سطر الأوامر الرسمية (promtai-cli)' : 'Official CLI Tool (promtai-cli)'}</span>
+              </div>
+              <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2 py-0.5 rounded font-mono border border-emerald-500/40">
+                Recommended
+              </span>
+            </div>
+            
+            <p className="text-xs text-slate-300 mb-3 leading-relaxed">
+              {lang === 'ar'
+                ? 'قم بالتثبيت عاماً واكتب promtai . في أي مجلد مشروع لإنشاء ملف promtai-blueprint.md محلياً وفوراً.'
+                : 'Install globally and run promtai . inside any project directory to generate promtai-blueprint.md locally.'}
+            </p>
+
+            {/* Step 1: Install */}
+            <div className="mb-2">
+              <div className="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-1">
+                <span>{lang === 'ar' ? '1. التثبيت العالمي عبر npm:' : '1. Global npm install:'}</span>
+                <button
+                  onClick={() => handleCopy('npm-install', npmInstallCommand)}
+                  className="text-emerald-400 hover:text-emerald-300 transition flex items-center space-x-1 rtl:space-x-reverse font-bold"
+                >
+                  {copiedKey === 'npm-install' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedKey === 'npm-install' ? t.copied : t.copyPrompt}</span>
+                </button>
+              </div>
+              <div className="p-2.5 bg-slate-950 text-emerald-400 rounded-xl font-mono text-[11.5px] overflow-x-auto border border-slate-800 select-all" dir="ltr">
+                {npmInstallCommand}
+              </div>
+            </div>
+
+            {/* Step 2: Run */}
+            <div className="mb-2">
+              <div className="flex items-center justify-between text-[11px] text-slate-400 font-semibold mb-1">
+                <span>{lang === 'ar' ? '2. تشغيل الأداة داخل أي مجلد مشروع:' : '2. Run inside any project folder:'}</span>
+                <button
+                  onClick={() => handleCopy('cli-run', cliRunCommand)}
+                  className="text-emerald-400 hover:text-emerald-300 transition flex items-center space-x-1 rtl:space-x-reverse font-bold"
+                >
+                  {copiedKey === 'cli-run' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedKey === 'cli-run' ? t.copied : t.copyPrompt}</span>
+                </button>
+              </div>
+              <div className="p-2.5 bg-slate-950 text-cyan-400 rounded-xl font-mono text-[11.5px] overflow-x-auto border border-slate-800 select-all" dir="ltr">
+                {cliRunCommand}
+              </div>
+            </div>
+
+            {/* Alternate: NPX */}
+            <div className="pt-1 flex items-center justify-between text-[10.5px] text-slate-400 border-t border-slate-800/80 mt-2">
+              <span>{lang === 'ar' ? 'أو بدون تثبيت عبر npx:' : 'Or without install via npx:'}</span>
+              <button
+                onClick={() => handleCopy('npx', npxCommand)}
+                className="font-mono text-indigo-400 hover:text-indigo-300 transition font-bold"
+              >
+                {copiedKey === 'npx' ? t.copied : 'npx promtai-cli .'}
+              </button>
+            </div>
+          </div>
+
+          {/* Option 2: Standalone Single-File HTML Download */}
           <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-2xl">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center space-x-2 rtl:space-x-reverse font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
@@ -171,26 +237,6 @@ export const RunLocalModal: React.FC<RunLocalModalProps> = ({
               <Download className="w-4 h-4" />
               <span>{t.runLocalDownloadBtn}</span>
             </button>
-          </div>
-
-          {/* Option 2: CLI / NPX One-Liner */}
-          <div className="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 rounded-2xl">
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center space-x-2 rtl:space-x-reverse font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
-                <Terminal className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                <span>{t.runLocalCliTitle}</span>
-              </div>
-              <button
-                onClick={() => handleCopy('cli', cliCommand)}
-                className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center space-x-1 rtl:space-x-reverse"
-              >
-                {copiedKey === 'cli' ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copiedKey === 'cli' ? t.copied : t.copyPrompt}</span>
-              </button>
-            </div>
-            <div className="p-2.5 bg-slate-950 text-emerald-400 rounded-xl font-mono text-[11px] overflow-x-auto border border-slate-800 select-all" dir="ltr">
-              {cliCommand}
-            </div>
           </div>
 
           {/* Option 3: Docker Run */}

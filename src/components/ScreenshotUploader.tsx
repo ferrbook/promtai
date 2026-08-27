@@ -6,22 +6,31 @@ import { analyzeScreenshot } from '../utils/reverseEngine';
 
 interface ScreenshotUploaderProps {
   lang: LanguageType;
-  onAnalysisComplete: (data: ExtractedWebsiteData) => void;
-  loading: boolean;
-  setLoading: (l: boolean) => void;
+  onScreenshotExtracted?: (data: ExtractedWebsiteData) => void;
+  onAnalysisComplete?: (data: ExtractedWebsiteData) => void;
+  loading?: boolean;
+  setLoading?: (l: boolean) => void;
 }
 
 export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
   lang,
+  onScreenshotExtracted,
   onAnalysisComplete,
-  loading,
-  setLoading,
+  loading: externalLoading,
+  setLoading: externalSetLoading,
 }) => {
   const t = translations[lang];
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [internalLoading, setInternalLoading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const loading = externalLoading !== undefined ? externalLoading : internalLoading;
+  const updateLoading = (val: boolean) => {
+    if (externalSetLoading) externalSetLoading(val);
+    setInternalLoading(val);
+  };
 
   // Listen for clipboard paste events (Ctrl+V / Cmd+V)
   useEffect(() => {
@@ -55,14 +64,15 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
 
   const handleAnalyze = async () => {
     if (!imageFile && !previewUrl) return;
-    setLoading(true);
+    updateLoading(true);
     try {
       const result = await analyzeScreenshot(imageFile || previewUrl!);
-      onAnalysisComplete(result);
+      if (onScreenshotExtracted) onScreenshotExtracted(result);
+      if (onAnalysisComplete) onAnalysisComplete(result);
     } catch (err) {
       console.error(err);
     } finally {
-      setLoading(false);
+      updateLoading(false);
     }
   };
 
@@ -75,7 +85,7 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
   };
 
   return (
-    <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-slate-900 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] text-left mb-6 space-y-4">
+    <div className="bg-white dark:bg-slate-900 p-5 sm:p-6 rounded-2xl border-2 border-slate-900 dark:border-slate-700 shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] dark:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.8)] text-left mb-6 space-y-4">
       {/* Drag & Drop Target Area */}
       <div
         onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -84,10 +94,10 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
         onClick={() => fileInputRef.current?.click()}
         className={`p-6 sm:p-8 rounded-xl border-2 border-dashed text-center cursor-pointer transition-all ${
           dragOver 
-            ? 'border-blue-600 bg-blue-50/50' 
+            ? 'border-blue-600 bg-blue-50/50 dark:bg-blue-950/40' 
             : previewUrl 
-            ? 'border-slate-900 bg-slate-50' 
-            : 'border-slate-300 hover:border-slate-900 bg-slate-50/50'
+            ? 'border-slate-900 dark:border-slate-600 bg-slate-50 dark:bg-slate-800' 
+            : 'border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-slate-400 bg-slate-50/50 dark:bg-slate-850'
         }`}
       >
         <input
@@ -100,22 +110,22 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
 
         {previewUrl ? (
           <div className="space-y-3">
-            <div className="max-h-56 overflow-hidden rounded-lg border-2 border-slate-900 inline-block shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+            <div className="max-h-56 overflow-hidden rounded-lg border-2 border-slate-900 dark:border-slate-700 inline-block shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
               <img src={previewUrl} alt="Uploaded UI Screenshot" className="max-h-56 object-contain" />
             </div>
-            <p className="text-xs font-bold text-slate-700">
+            <p className="text-xs font-bold text-slate-700 dark:text-slate-300">
               {lang === 'ar' ? 'انقر لتغيير الصورة أو الصق لقطة أخرى (Ctrl+V)' : 'Click to change image or paste another (Ctrl+V)'}
             </p>
           </div>
         ) : (
           <div className="space-y-2 max-w-md mx-auto">
-            <div className="w-12 h-12 bg-white rounded-xl border-2 border-slate-900 flex items-center justify-center mx-auto shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
-              <UploadCloud className="w-6 h-6 text-slate-900" />
+            <div className="w-12 h-12 bg-white dark:bg-slate-800 rounded-xl border-2 border-slate-900 dark:border-slate-700 flex items-center justify-center mx-auto shadow-[2px_2px_0px_0px_rgba(15,23,42,1)]">
+              <UploadCloud className="w-6 h-6 text-slate-900 dark:text-white" />
             </div>
-            <h4 className="text-sm sm:text-base font-extrabold text-slate-950">
+            <h4 className="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">
               {t.screenshotUploadTitle}
             </h4>
-            <p className="text-xs text-slate-600 font-medium leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
               {t.screenshotUploadSub}
             </p>
           </div>
@@ -124,28 +134,28 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
 
       {/* Action Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-        <div className="flex items-center space-x-2 rtl:space-x-reverse text-xs text-slate-600 font-medium">
-          <ImageIcon className="w-4 h-4 text-blue-600" />
+        <div className="flex items-center space-x-2 rtl:space-x-reverse text-xs text-slate-600 dark:text-slate-400 font-medium">
+          <ImageIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           <span>{lang === 'ar' ? 'معالجة محلية داخل المتصفح (تكلفة خادم = 0$)' : '100% In-Browser Canvas Analysis (Zero Server Cost)'}</span>
         </div>
 
         <button
           onClick={handleAnalyze}
           disabled={!previewUrl || loading}
-          className={`w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm border-2 border-slate-900 transition-all flex items-center justify-center space-x-2 rtl:space-x-reverse ${
+          className={`w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs sm:text-sm border-2 border-slate-900 dark:border-slate-700 transition-all flex items-center justify-center space-x-2 rtl:space-x-reverse ${
             !previewUrl || loading
-              ? 'bg-slate-100 text-slate-400 border-slate-300 cursor-not-allowed'
-              : 'bg-slate-950 hover:bg-slate-800 text-white shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] active:translate-x-[2px] active:translate-y-[2px]'
+              ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-600 border-slate-300 dark:border-slate-700 cursor-not-allowed'
+              : 'bg-slate-950 dark:bg-white hover:bg-slate-800 dark:hover:bg-slate-100 text-white dark:text-slate-950 shadow-[3px_3px_0px_0px_rgba(15,23,42,1)] dark:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.8)] active:translate-x-[2px] active:translate-y-[2px]'
           }`}
         >
           {loading ? (
             <div className="flex items-center space-x-2 rtl:space-x-reverse">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-4 h-4 border-2 border-white dark:border-slate-900 border-t-transparent rounded-full animate-spin"></div>
               <span>{t.generating}</span>
             </div>
           ) : (
             <>
-              <Sparkles className="w-4 h-4 text-amber-300" />
+              <Sparkles className="w-4 h-4 text-amber-300 dark:text-amber-500" />
               <span>{t.screenshotAnalyzeBtn}</span>
             </>
           )}

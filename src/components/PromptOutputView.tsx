@@ -44,6 +44,7 @@ import { TypeScriptSchemaView } from './TypeScriptSchemaView';
 import { HealthAuditCard } from './HealthAuditCard';
 import { AgentPlanView } from './AgentPlanView';
 import { PromptRefiner } from './PromptRefiner';
+import { MicroContextChunkView } from './MicroContextChunkView';
 
 interface PromptOutputViewProps {
   lang: LanguageType;
@@ -69,6 +70,15 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
   const [downloadSuccess, setDownloadSuccess] = useState(false);
   const [shareLinkCopied, setShareLinkCopied] = useState(false);
   const [customPromptOverride, setCustomPromptOverride] = useState<string | null>(null);
+  const isChunkingMode = activeTab === 'chunks';
+
+  const handleToggleChunkingMode = () => {
+    if (activeTab === 'chunks') {
+      setActiveTab('cursor');
+    } else {
+      setActiveTab('chunks');
+    }
+  };
 
   if (!repoData && !websiteData) return null;
 
@@ -383,6 +393,22 @@ ${chatgpt}
               )}
             </button>
 
+            {/* Bolt.new Instant 1-Click Builder with 20% Discount Affiliate Link */}
+            <a
+              id="prompt-output-bolt-btn"
+              href="https://bolt.cello.so/DYqpCIdIPWI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 bg-amber-300 hover:bg-amber-200 text-slate-950 font-extrabold text-xs sm:text-sm rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] transition flex items-center space-x-1.5 rtl:space-x-reverse active:translate-x-[1px] active:translate-y-[1px]"
+              title={t.boltDiscountText}
+            >
+              <Zap className="w-3.5 h-3.5 text-slate-950 fill-slate-950" />
+              <span>{t.buildNowOnBolt}</span>
+              <span className="text-[9px] font-mono bg-slate-950 text-amber-300 px-1 py-0.2 rounded font-black">
+                -20%
+              </span>
+            </a>
+
             <button
               onClick={handleDownloadFullRulePack}
               className="px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-bold text-xs sm:text-sm rounded-xl border-2 border-slate-900 dark:border-slate-700 shadow-[2px_2px_0px_0px_rgba(15,23,42,1)] dark:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.8)] transition flex items-center space-x-1.5 rtl:space-x-reverse"
@@ -512,6 +538,76 @@ ${chatgpt}
           </div>
         </div>
 
+        {/* 🧩 MONOREPO MICRO-CONTEXT CHUNKING MODE TOGGLE */}
+        <div 
+          id="chunking-mode-toggle-card"
+          className={`p-4 rounded-xl border-2 transition-all ${
+            isChunkingMode
+              ? 'bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-indigo-500/10 dark:from-emerald-950/40 dark:via-teal-950/40 dark:to-indigo-950/40 border-emerald-500 shadow-[3px_3px_0px_0px_rgba(16,185,129,1)]'
+              : 'bg-slate-50 dark:bg-slate-850 border-slate-300 dark:border-slate-700 hover:border-slate-800'
+          }`}
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-start sm:items-center space-x-3 rtl:space-x-reverse">
+              <div className={`p-2 rounded-lg border shrink-0 ${
+                isChunkingMode 
+                  ? 'bg-emerald-600 text-white border-emerald-700 shadow-sm' 
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+              }`}>
+                <Layers className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="flex items-center space-x-2 rtl:space-x-reverse flex-wrap">
+                  <span className="text-xs font-extrabold text-slate-950 dark:text-white">
+                    {t.chunkingModeToggle}
+                  </span>
+                  <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full border ${
+                    isChunkingMode
+                      ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700'
+                      : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
+                  }`}>
+                    {t.chunkingModeBadge}
+                  </span>
+                  {isChunkingMode && (
+                    <span className="text-[10px] font-mono text-emerald-700 dark:text-emerald-400 font-bold">
+                      ● 5 Sequential Chunks Active
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium mt-0.5 max-w-xl">
+                  {t.chunkingModeSub}
+                </p>
+              </div>
+            </div>
+
+            {/* Switch Toggle Button */}
+            <div className="flex items-center space-x-3 rtl:space-x-reverse self-end sm:self-center">
+              <button
+                id="toggle-chunking-mode-btn"
+                type="button"
+                role="switch"
+                aria-checked={isChunkingMode}
+                onClick={handleToggleChunkingMode}
+                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-slate-900 transition-colors duration-200 ease-in-out focus:outline-none ${
+                  isChunkingMode ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'
+                }`}
+              >
+                <span className="sr-only">{t.chunkingModeToggle}</span>
+                <span
+                  className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out mt-0.5 ${
+                    isChunkingMode 
+                      ? 'translate-x-5 rtl:-translate-x-5' 
+                      : 'translate-x-0.5 rtl:-translate-x-0.5'
+                  }`}
+                />
+              </button>
+              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 min-w-[50px]">
+                {isChunkingMode ? 'ON' : 'OFF'}
+              </span>
+            </div>
+          </div>
+        </div>
+
         {/* Format Selector Tabs */}
         <div className="flex items-center space-x-2 rtl:space-x-reverse overflow-x-auto pb-1 scrollbar-none">
           {[
@@ -519,6 +615,7 @@ ${chatgpt}
             { id: 'claude', label: t.claudeFormat, icon: Sparkles },
             { id: 'copilot', label: t.copilotFormat, icon: Terminal },
             { id: 'agents', label: t.agentsFormat, icon: Cpu },
+            { id: 'chunks', label: t.chunksFormat, icon: Layers },
             { id: 'agentplan', label: t.agentplanFormat, icon: Bot },
             { id: 'diagram', label: t.diagramFormat, icon: Layers },
             { id: 'types', label: t.typesFormat, icon: Code },
@@ -548,6 +645,18 @@ ${chatgpt}
         </div>
 
         {/* Dynamic Tab Views */}
+
+        {/* 0. Micro-Context Chunking for Monorepos & Large Codebases */}
+        {activeTab === 'chunks' && (
+          <MicroContextChunkView
+            lang={lang}
+            domainTitle={title}
+            stack={detectedStackList}
+            treeFiles={treeFiles}
+            initialChunks={inspection?.microChunks}
+            monorepoInfo={inspection?.monorepoInfo}
+          />
+        )}
 
         {/* 1. Multi-Step Agent Plan */}
         {activeTab === 'agentplan' && inspection?.agentPlan && (

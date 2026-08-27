@@ -5,12 +5,97 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>promtai - Reverse Engineer Any Codebase or Website Into an AI Prompt</title>
     <meta name="description" content="Convert any GitHub repository or website URL into a complete, structured system prompt for Cursor, Claude, ChatGPT, or Windsurf. 100% free, client-side, unlimited." />
-    <meta name="keywords" content="promtai, GitHub to Prompt, Codebase to Prompt, Reverse Engineer Code, AI Prompt Generator, Website to Prompt, Cursor Prompt, Claude System Prompt, Hostinger Hosting Discount" />
+    <meta name="keywords" content="promtai, GitHub to Prompt, Codebase to Prompt, Reverse Engineer Code, AI Prompt Generator, Website to Prompt, Cursor Prompt, Claude System Prompt, Hostinger Hosting Discount, Bolt.new IDE" />
+    <meta name="author" content="promtai Architecture Core" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    
+    <!-- OpenGraph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="promtai - Clean-Room Reverse Engineering & AI Prompt Architecture" />
+    <meta property="og:description" content="Convert any GitHub repo or URL into production-grade system prompts for Cursor, Claude 3.5 Sonnet, Copilot, and Windsurf. 100% free and client-side." />
+    <meta property="og:url" content="https://promtai.com/" />
+    <meta property="og:image" content="https://promtai.com/logo.svg" />
+    <meta property="og:site_name" content="promtai" />
+
+    <!-- Twitter Card Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="promtai - AI Prompt Architecture & Reverse Engineer" />
+    <meta name="twitter:description" content="1-click reverse engineer GitHub repositories into .cursorrules, CLAUDE.md, and TypeScript Zod schemas." />
+    <meta name="twitter:image" content="https://promtai.com/logo.svg" />
+
+    <!-- JSON-LD Structured Data for Google & Bing Rich Snippets -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://promtai.com/#software",
+            "name": "promtai",
+            "operatingSystem": "All",
+            "applicationCategory": "DeveloperApplication",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "description": "Clean-room reverse engineering prompt engine converting GitHub repos and websites into AI instructions for Cursor, Claude, and Copilot."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://promtai.com/#website",
+            "url": "https://promtai.com/",
+            "name": "promtai",
+            "description": "Clean-Room Reverse Engineering & AI System Prompt Synthesizer for Modern Developers"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://promtai.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How to convert any GitHub repository into an AI system prompt?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use promtai to analyze the repository AST and dependency tree. It extracts the core design tokens, data models, state flows, and project structure into a clean-room architectural prompt suitable for Cursor, Claude 3.5 Sonnet, and ChatGPT."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the Clean-Room Protocol in AI prompt engineering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Clean-Room engineering isolates structural design patterns, API schemas, and architectural intent from proprietary implementation code. This ensures 100% original code synthesis without copyright infringement."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How to configure .cursorrules for optimal fullstack development?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Include strict tech stack definitions, architectural file boundaries, design system constraints, and banned AI anti-patterns to prevent hallucination."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between CLAUDE.md and .cursorrules?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "CLAUDE.md is optimized for Claude 3.5 Sonnet and Anthropic projects focusing on build commands and testing suites, while .cursorrules focuses on inline editor completions and micro-patterns in Cursor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <meta name="theme-color" content="#0f172a" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="promtai" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
     <script>
       (function() {
         try {
@@ -51,6 +136,6 @@
   </head>
   <body class="bg-white text-slate-900 antialiased font-sans selection:bg-slate-900 selection:text-white">
     <div id="root"></div>
-    <script type="module" src="./src/main.tsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

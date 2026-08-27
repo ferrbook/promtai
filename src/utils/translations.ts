@@ -32,11 +32,22 @@ export const translations = {
     shareArchitecture: 'Share URL',
     shareLinkCopied: 'Shareable Architecture URL copied to clipboard!',
     openInSandbox: '⚡ Open Sandbox',
-    launchStackblitz: 'Launch in StackBlitz',
+    launchBolt: 'Launch in Bolt.new',
+    buildNowOnBolt: 'Build Now',
+    boltDiscountBadge: 'Bolt.new 20% OFF',
+    boltDiscountText: 'Sign up for free and get 20% off for 3 months.',
     extensionModalTitle: 'promtai Browser Extension & 1-Click Bookmarklet',
     extensionNavBtn: 'Extension',
     sandboxTitle: 'Interactive Live Sandbox Preview',
     
+    // Quick Navigation & Tools Trio
+    navRunLocal: 'Local',
+    navInstallApp: 'Install',
+    navQuickSettings: 'Settings',
+    navExtension: 'Extension',
+    githubRepoBtn: 'GitHub',
+    openSourceBadge: 'Open Source',
+
     // Quick Settings & Unified Hub
     quickSettingsTitle: 'Settings & Quick Hub',
     quickSettingsSub: 'Manage language, themes, local execution, and standalone apps.',
@@ -111,6 +122,7 @@ export const translations = {
     claudeFormat: 'Claude (CLAUDE.md)',
     copilotFormat: 'Copilot (copilot-instructions.md)',
     agentsFormat: 'Agents (AGENTS.md)',
+    chunksFormat: '⚡ Monorepo Chunks (Micro-Context)',
     agentplanFormat: '📋 Multi-Step Agent Plan',
     diagramFormat: '📊 Architecture Flowchart',
     typesFormat: '⚡ Types & Zod Schema',
@@ -120,6 +132,17 @@ export const translations = {
     inspectorFormat: '📐 Architecture & UI Inspector',
     cleanRoomFormat: '🛡️ Clean-Room & License Check',
     fullMarkdownFormat: 'Full Spec (Markdown)',
+
+    // Chunking Mode
+    chunkingModeToggle: 'Chunking Mode (Monorepo)',
+    chunkingModeActive: 'Chunking Mode: Active',
+    chunkingModeSub: 'Decomposes large codebases into sequential context chunks (Core → API → State → UI → Verification) for limited LLM context windows.',
+    chunkingModeBadge: 'Sequential Ingestion',
+    stepCoreTitle: 'Step 1: Core Architecture & Topology',
+    stepApiTitle: 'Step 2: API & Data Contracts',
+    stepStateTitle: 'Step 3: State Engine & Optimistic Sync',
+    stepUiTitle: 'Step 4: UI & Target Feature Submodules',
+    stepHarnessTitle: 'Step 5: Verification & Integration Harness',
 
     // Inspector
     designTokensTitle: 'Extracted Design Tokens & Palette',
@@ -299,7 +322,10 @@ export const translations = {
     shareArchitecture: 'مشاركة الرابط',
     shareLinkCopied: 'تم نسخ رابط المعمارية القابل للمشاركة الفورية!',
     openInSandbox: '⚡ فتح بيئة العمل الحية',
-    launchStackblitz: 'تشغيل على StackBlitz',
+    launchBolt: 'تشغيل على Bolt.new',
+    buildNowOnBolt: 'ابني الآن',
+    boltDiscountBadge: 'خصم 20% على Bolt.new',
+    boltDiscountText: 'سجل مجاناً واحصل على خصم 20% لمدة 3 أشهر.',
     extensionModalTitle: 'إضافة المتصفح وزر الاختصار الفوري لـ GitHub',
     extensionNavBtn: 'إضافة المتصفح',
     sandboxTitle: 'بيئة الاختبار والمعاينة الحية',
@@ -311,6 +337,14 @@ export const translations = {
     nextjsAppRouter: 'ترقية إلى Next.js 15+ App Router',
     viteSpa: 'تطبيق SPA سريع بـ Vite + TypeScript',
     fullstackNode: 'تطبيق Fullstack Node.js / Bun وواجهات API',
+
+    // Quick Navigation & Tools Trio
+    navRunLocal: 'محلي',
+    navInstallApp: 'تثبيت',
+    navQuickSettings: 'الإعدادات',
+    navExtension: 'إضافة',
+    githubRepoBtn: 'GitHub',
+    openSourceBadge: 'مفتوح المصدر',
 
     // Quick Settings & Unified Hub
     quickSettingsTitle: 'الإعدادات ومركز التحكم السريع',
@@ -378,6 +412,7 @@ export const translations = {
     claudeFormat: 'Claude (CLAUDE.md)',
     copilotFormat: 'Copilot (copilot-instructions.md)',
     agentsFormat: 'الوكلاء (AGENTS.md)',
+    chunksFormat: '⚡ تقسيم السياق للمشاريع الضخمة (Chunks)',
     agentplanFormat: '📋 خطة الوكلاء متعددة الخطوات',
     diagramFormat: '📊 مخطط المعمارية التفاعلي',
     typesFormat: '⚡ أنواع TypeScript و Zod',
@@ -387,6 +422,17 @@ export const translations = {
     inspectorFormat: '📐 فاحص المعمارية والتصميم',
     cleanRoomFormat: '🛡️ فحص الملكية والمعمارية النظيفة',
     fullMarkdownFormat: 'المواصفة الكاملة (Markdown)',
+
+    // Chunking Mode
+    chunkingModeToggle: 'نمط تجزئة السياق (Chunking Mode)',
+    chunkingModeActive: 'نمط التجزئة: نشط',
+    chunkingModeSub: 'يقسم المشاريع الضخمة ومعماريات الـ Monorepo إلى برومبتات متسلسلة (Core ← API ← State ← UI ← الاختبارات) لتفادي اختناق نوافذ سياق الذكاء الاصطناعي.',
+    chunkingModeBadge: 'تغذية متسلسلة',
+    stepCoreTitle: 'الخطوة 1: معمارية النواة والهيكلية',
+    stepApiTitle: 'الخطوة 2: مسارات الـ API وعقود البيانات',
+    stepStateTitle: 'الخطوة 3: إدارة الحالة والمزامنة',
+    stepUiTitle: 'الخطوة 4: واجهات ومكونات الميزة',
+    stepHarnessTitle: 'الخطوة 5: التحقق واختبارات التكامل',
 
     // Inspector
     designTokensTitle: 'ألوان ورموز التصميم المستخرجة (Design Tokens)',
