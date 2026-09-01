@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:geo="http://www.google.com/geo/schemas/sitemap/1.0"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  
+  <!-- Global Primary Gateway -->
+  <url>
+    <loc>https://promtai.com/</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <geo:geo>
+      <geo:format>kml</geo:format>
+    </geo:geo>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://promtai.com/" />
+  </url>
+
+  <!-- MENA & Arab World Gateway (بوابة الوطن العربي والشرق الأوسط) -->
+  <url>
+    <loc>https://promtai.com/?lang=ar</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/?lang=en" />
+  </url>
+
+  <!-- Visual Agent DAG Workflow Canvas -->
+  <url>
+    <loc>https://promtai.com/#canvas</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#canvas?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#canvas?lang=ar" />
+  </url>
+
+  <!-- 20 Curated Open-Source AI Agent Skills Library -->
+  <url>
+    <loc>https://promtai.com/#skills</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#skills?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#skills?lang=ar" />
+  </url>
+
+  <!-- Screenshot-to-Architecture UI Token Extractor -->
+  <url>
+    <loc>https://promtai.com/#screenshot</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Side-by-Side Architecture Comparison & Hybrid Synthesis -->
+  <url>
+    <loc>https://promtai.com/#compare</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Open Community Prompt Blueprints Matrix -->
+  <url>
+    <loc>https://promtai.com/#community</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Architectural Patterns Gallery -->
+  <url>
+    <loc>https://promtai.com/#gallery</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+</urlset>

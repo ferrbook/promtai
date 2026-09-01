@@ -1,22 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <defs>
-    <linearGradient id="promtFaviconGrad" x1="6" y1="6" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#4f46e5" />
-      <stop offset="50%" stopColor="#6366f1" />
-      <stop offset="100%" stopColor="#06b6d4" />
+    <!-- Realistic Sapphire-to-Cobalt Blue Gradient -->
+    <linearGradient id="antRealisticBlue" x1="8" y1="4" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#60a5fa" />
+      <stop offset="35%" stopColor="#2563eb" />
+      <stop offset="70%" stopColor="#1d4ed8" />
+      <stop offset="100%" stopColor="#1e3a8a" />
     </linearGradient>
-    <linearGradient id="promtInnerGrad" x1="12" y1="12" x2="28" y2="28" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stopColor="#818cf8" />
-      <stop offset="100%" stopColor="#10b981" />
+
+    <!-- Glowing Electric Cyan Highlight Gradient -->
+    <linearGradient id="antCyanGlow" x1="16" y1="12" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stopColor="#38bdf8" />
+      <stop offset="50%" stopColor="#0284c7" />
+      <stop offset="100%" stopColor="#1e40af" />
     </linearGradient>
+
+    <!-- Compound Eye Facet Radial Gradient -->
+    <radialGradient id="antEyeGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(20 12) rotate(90) scale(3 4)">
+      <stop offset="0%" stopColor="#e0f2fe" />
+      <stop offset="60%" stopColor="#38bdf8" />
+      <stop offset="100%" stopColor="#0369a1" />
+    </radialGradient>
   </defs>
-  <path d="M20 4L33.8564 12V28L20 36L6.14359 28V12L20 4Z" fill="url(#promtFaviconGrad)" fill-opacity="0.15" stroke="url(#promtFaviconGrad)" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M20 12L28 16.5V23.5L20 28L12 23.5V16.5L20 12Z" stroke="url(#promtInnerGrad)" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="20" cy="4" r="2" fill="#4f46e5" />
-  <circle cx="33.8564" cy="12" r="2" fill="#6366f1" />
-  <circle cx="33.8564" cy="28" r="2" fill="#06b6d4" />
-  <circle cx="20" cy="36" r="2" fill="#10b981" />
-  <circle cx="6.14359" cy="28" r="2" fill="#6366f1" />
-  <circle cx="6.14359" cy="12" r="2" fill="#4f46e5" />
-  <circle cx="20" cy="20" r="2.5" fill="#f59e0b" />
+
+  <!-- 1. Realistic Articulated Left Legs -->
+  <path d="M20 19 L13 14 L8 15 L5 19" stroke="url(#antRealisticBlue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 23 L11 23 L6 27 L3 32" stroke="url(#antRealisticBlue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 27 L12 31 L8 38 L5 44" stroke="url(#antRealisticBlue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 2. Realistic Articulated Right Legs -->
+  <path d="M28 19 L35 14 L40 15 L43 19" stroke="url(#antRealisticBlue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 23 L37 23 L42 27 L45 32" stroke="url(#antRealisticBlue)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 27 L36 31 L40 38 L43 44" stroke="url(#antRealisticBlue)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- 3. Realistic Curved Sensory Antennae -->
+  <path d="M22 10.5 C19 6.5 14 4.5 10 5 C8.5 5.2 7 6 6 7.5" stroke="url(#antRealisticBlue)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M26 10.5 C29 6.5 34 4.5 38 5 C39.5 5.2 41 6 42 7.5" stroke="url(#antRealisticBlue)" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="6" cy="7.5" r="1.2" fill="#38bdf8" />
+  <circle cx="42" cy="7.5" r="1.2" fill="#38bdf8" />
+
+  <!-- 4. Realistic Head, Eyes & Mandibles -->
+  <path d="M21.5 8 L24 5.5 L26.5 8" stroke="#1d4ed8" stroke-width="1.4" stroke-linecap="round" />
+  <ellipse cx="24" cy="12.5" rx="4.8" ry="4" fill="url(#antRealisticBlue)" />
+  <ellipse cx="24" cy="11.8" rx="3.8" ry="2.8" fill="url(#antCyanGlow)" opacity="0.6" />
+  <ellipse cx="20.5" cy="11.5" rx="1.4" ry="1.9" fill="url(#antEyeGlow)" transform="rotate(-15 20.5 11.5)" />
+  <ellipse cx="27.5" cy="11.5" rx="1.4" ry="1.9" fill="url(#antEyeGlow)" transform="rotate(15 27.5 11.5)" />
+
+  <!-- 5. Realistic Multi-Segmented Thorax -->
+  <ellipse cx="24" cy="18" rx="3.6" ry="2.6" fill="url(#antRealisticBlue)" />
+  <ellipse cx="24" cy="23.5" rx="4.4" ry="3.8" fill="url(#antCyanGlow)" />
+  <path d="M20.5 23 C22.5 24 25.5 24 27.5 23" stroke="#93c5fd" stroke-width="0.8" stroke-linecap="round" opacity="0.8" />
+
+  <!-- 6. Realistic Petiole Waist Node -->
+  <ellipse cx="24" cy="28.5" rx="2.2" ry="1.6" fill="url(#antRealisticBlue)" />
+
+  <!-- 7. Realistic Abdomen / Gaster with Tergite Bands -->
+  <ellipse cx="24" cy="36.5" rx="6.5" ry="7.8" fill="url(#antRealisticBlue)" />
+  <path d="M19 32.5 C22 34 26 34 29 32.5" stroke="#93c5fd" stroke-width="1.1" stroke-linecap="round" opacity="0.8" />
+  <path d="M18 36 C22 38 26 38 30 36" stroke="#60a5fa" stroke-width="1.1" stroke-linecap="round" opacity="0.8" />
+  <path d="M19.5 40 C22.5 41.5 25.5 41.5 28.5 40" stroke="#3b82f6" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Core Pulse / Dorsal Shimmer -->
+  <ellipse cx="24" cy="35" rx="2.4" ry="3.2" fill="#38bdf8" opacity="0.85" />
+  <circle cx="24" cy="35" r="1.2" fill="#ffffff" />
 </svg>

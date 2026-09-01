@@ -1,4 +1,51 @@
-export type ModeType = 'codebase' | 'website' | 'gallery' | 'screenshot' | 'compare' | 'community';
+export type ModeType = 'codebase' | 'website' | 'gallery' | 'screenshot' | 'compare' | 'community' | 'skills' | 'canvas';
+
+export type AISkillCategory = 
+  | 'search-web' 
+  | 'coding-refactor' 
+  | 'devops-cloud' 
+  | 'database-sql' 
+  | 'security-cleanroom' 
+  | 'data-analytics' 
+  | 'architecture-api' 
+  | 'testing-qa' 
+  | 'automation-workflow' 
+  | 'vision-multimodal';
+
+export interface AISkillParameter {
+  name: string;
+  type: 'string' | 'number' | 'boolean' | 'array' | 'object';
+  description: string;
+  required: boolean;
+  default?: any;
+}
+
+export interface AISkillSpec {
+  id: string;
+  name: string; // e.g. "web-search-grounding"
+  displayName: string;
+  category: AISkillCategory;
+  description: {
+    en: string;
+    ar: string;
+  };
+  triggers: string[];
+  parameters: AISkillParameter[];
+  instructions: string[];
+  constraints: string[];
+  codeSnippet: {
+    language: 'typescript' | 'python' | 'bash' | 'json';
+    code: string;
+  };
+  testCases?: Array<{
+    input: Record<string, any>;
+    expectedOutput: string;
+  }>;
+  rawSkillMarkdown: string;
+  jsonSchemaDefinition: string;
+  sourceUrl?: string;
+  tags: string[];
+}
 
 export type LanguageType = 'en' | 'ar';
 
@@ -295,4 +342,45 @@ export interface ComparisonResult {
     whyThisHybrid: string;
   };
   hybridPrompt: string;
+}
+
+export interface WorkflowPort {
+  id: string;
+  name: string;
+  type: 'text' | 'code' | 'schema' | 'json' | 'embeddings' | 'sql' | 'ast' | 'token';
+  description?: string;
+}
+
+export interface AgentWorkflowNode {
+  id: string;
+  skillId: string;
+  name: string;
+  displayName: string;
+  category: AISkillCategory;
+  x: number;
+  y: number;
+  inputs: WorkflowPort[];
+  outputs: WorkflowPort[];
+  config?: Record<string, any>;
+  status?: 'idle' | 'running' | 'completed' | 'error';
+  executionOutput?: string;
+  executionTimeMs?: number;
+}
+
+export interface AgentWorkflowEdge {
+  id: string;
+  fromNodeId: string;
+  fromPortId: string;
+  toNodeId: string;
+  toPortId: string;
+  label?: string;
+}
+
+export interface AgentWorkflowDAG {
+  id: string;
+  title: string;
+  description: string;
+  nodes: AgentWorkflowNode[];
+  edges: AgentWorkflowEdge[];
+  targetFramework: 'crewai' | 'langchain' | 'autogen' | 'openai-swarm' | 'skill-markdown';
 }

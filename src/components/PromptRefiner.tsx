@@ -19,7 +19,7 @@ interface PromptRefinerProps {
   onPromptUpdated: (newPrompt: string) => void;
 }
 
-export const PromptRefiner: React.FC<PromptRefinerProps> = ({
+export const PromptRefiner: React.FC<PromptRefinerProps> = React.memo(({
   basePrompt,
   lang,
   onPromptUpdated,
@@ -214,4 +214,6 @@ export const PromptRefiner: React.FC<PromptRefinerProps> = ({
       </div>
     </div>
   );
-};
+});
+
+PromptRefiner.displayName = 'PromptRefiner';

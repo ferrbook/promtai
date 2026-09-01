@@ -1,34 +1,53 @@
 # Robots.txt for promtai (https://promtai.com)
-# Universal Search Engine & AI Crawler Policy
+# Universal Search Engine & AI Model Policy (Clean-Room Architecture & Geotargeting)
 
 User-agent: *
 Allow: /
 Allow: /sitemap.xml
+Allow: /geo.xml
+Allow: /geo.json
+Allow: /seo.json
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai.txt
+Allow: /keywords.json
 Allow: /manifest.json
+Allow: /.well-known/ai-plugin.json
 
 # Specialized AI Crawlers (Anthropic, OpenAI, Perplexity, Google-Extended, ByteDance, BingBot)
 User-agent: GPTBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /seo.json
+Allow: /geo.json
 
 User-agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /seo.json
 
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /seo.json
 
 User-agent: Google-Extended
 Allow: /
+Allow: /llms.txt
+Allow: /seo.json
 
 User-agent: Googlebot
 Allow: /
+Allow: /sitemap.xml
+Allow: /geo.xml
 
 User-agent: Bingbot
 Allow: /
+Allow: /sitemap.xml
+Allow: /geo.xml
 
 User-agent: Applebot
 Allow: /
@@ -42,5 +61,15 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-# Sitemaps
+User-agent: CCBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+# Sitemaps & Discovery Manifests
 Sitemap: https://promtai.com/sitemap.xml
+Sitemap: https://promtai.com/geo.xml

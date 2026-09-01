@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Copy, Check, Download, FileCode, Sparkles, ShieldCheck } from 'lucide-react';
 import { TypescriptSchemaExport, LanguageType } from '../types';
 import { translations } from '../utils/translations';
@@ -8,17 +8,17 @@ interface TypeScriptSchemaViewProps {
   lang: LanguageType;
 }
 
-export const TypeScriptSchemaView: React.FC<TypeScriptSchemaViewProps> = ({ schema, lang }) => {
+export const TypeScriptSchemaView: React.FC<TypeScriptSchemaViewProps> = React.memo(({ schema, lang }) => {
   const t = translations[lang];
   const [copied, setCopied] = useState(false);
 
-  const handleCopy = () => {
+  const handleCopy = useCallback(() => {
     navigator.clipboard.writeText(schema.rawTypeScript);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
+  }, [schema.rawTypeScript]);
 
-  const handleDownload = () => {
+  const handleDownload = useCallback(() => {
     const blob = new Blob([schema.rawTypeScript], { type: 'text/typescript;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -26,7 +26,7 @@ export const TypeScriptSchemaView: React.FC<TypeScriptSchemaViewProps> = ({ sche
     a.download = `types.ts`;
     a.click();
     URL.revokeObjectURL(url);
-  };
+  }, [schema.rawTypeScript]);
 
   return (
     <div className="space-y-6 text-left">
@@ -74,4 +74,7 @@ export const TypeScriptSchemaView: React.FC<TypeScriptSchemaViewProps> = ({ sche
       </div>
     </div>
   );
-};
+});
+
+TypeScriptSchemaView.displayName = 'TypeScriptSchemaView';
+

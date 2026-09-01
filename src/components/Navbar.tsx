@@ -16,9 +16,11 @@ import {
   Play,
   ShieldCheck,
   Chrome,
-  Github
+  Github,
+  Workflow,
+  Bot
 } from 'lucide-react';
-import { LanguageType, ThemeType, DeviceType, LegalModalType } from '../types';
+import { LanguageType, ThemeType, DeviceType, LegalModalType, ModeType } from '../types';
 import { translations } from '../utils/translations';
 import { Logo } from './Logo';
 
@@ -29,15 +31,19 @@ interface NavbarProps {
   setTheme: (t: ThemeType) => void;
   onOpenModal: (modal: LegalModalType) => void;
   deferredPrompt: any;
+  mode?: ModeType;
+  setMode?: (m: ModeType) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
+export const Navbar: React.FC<NavbarProps> = React.memo(({
   lang,
   setLang,
   theme,
   setTheme,
   onOpenModal,
   deferredPrompt,
+  mode,
+  setMode,
 }) => {
   const t = translations[lang];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -68,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Top Navbar Row */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between" dir="ltr">
         {/* Brand Logo */}
-        <div className="flex items-center space-x-3">
+        <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setMode && setMode('codebase')}>
           <Logo size="md" />
         </div>
 
@@ -222,6 +228,36 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action Grid */}
           <div className="grid grid-cols-2 gap-2">
+            {/* Visual Agent Workflow Canvas */}
+            <button
+              id="mobile-nav-canvas"
+              onClick={() => handleAction(() => setMode && setMode('canvas'))}
+              className="col-span-2 flex items-center justify-between p-2 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-200 font-bold text-xs rounded-lg border border-indigo-300 dark:border-indigo-800 text-start"
+            >
+              <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                <Workflow className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                <span>{lang === 'ar' ? 'مصمم الوكلاء المرئيين (DAG)' : 'Visual Agent Workflow Canvas'}</span>
+              </div>
+              <span className="text-[9px] bg-indigo-600 text-white px-1.5 py-0.5 rounded font-mono font-bold">
+                DAG
+              </span>
+            </button>
+
+            {/* AI Skills Builder */}
+            <button
+              id="mobile-nav-ai-skills"
+              onClick={() => handleAction(() => setMode && setMode('skills'))}
+              className="col-span-2 flex items-center justify-between p-2 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-slate-100 font-bold text-xs rounded-lg border border-slate-300 dark:border-slate-700 text-start"
+            >
+              <div className="flex items-center space-x-1.5 rtl:space-x-reverse">
+                <Bot className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
+                <span>{lang === 'ar' ? 'منشئ ومكتبة مهارات AI' : 'AI Skills Builder (20 Skills)'}</span>
+              </div>
+              <span className="text-[9px] bg-blue-600 text-white px-1.5 py-0.5 rounded font-mono font-bold">
+                20
+              </span>
+            </button>
+
             {/* Install App */}
             <button
               id="mobile-nav-install"
@@ -303,4 +339,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       )}
     </header>
   );
-};
+});
+
+Navbar.displayName = 'Navbar';
+

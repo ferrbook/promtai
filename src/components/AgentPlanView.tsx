@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { 
   CheckSquare, 
   Square, 
@@ -17,19 +17,19 @@ interface AgentPlanViewProps {
   lang: LanguageType;
 }
 
-export const AgentPlanView: React.FC<AgentPlanViewProps> = ({ plan, lang }) => {
+export const AgentPlanView: React.FC<AgentPlanViewProps> = React.memo(({ plan, lang }) => {
   const t = translations[lang];
   const [completedTasks, setCompletedTasks] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
 
-  const toggleTask = (taskKey: string) => {
+  const toggleTask = useCallback((taskKey: string) => {
     setCompletedTasks((prev) => ({
       ...prev,
       [taskKey]: !prev[taskKey],
     }));
-  };
+  }, []);
 
-  const getPlanMarkdown = () => {
+  const planMarkdown = useMemo(() => {
     return plan
       .map(
         (p) => `### ${p.phaseName}
@@ -43,13 +43,13 @@ ${p.acceptanceCriteria.map((c) => `- ✅ ${c}`).join('\n')}
 `
       )
       .join('\n\n');
-  };
+  }, [plan]);
 
-  const handleCopyPlan = () => {
-    navigator.clipboard.writeText(getPlanMarkdown());
+  const handleCopyPlan = useCallback(() => {
+    navigator.clipboard.writeText(planMarkdown);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
+  }, [planMarkdown]);
 
   return (
     <div className="space-y-6 text-left">
@@ -145,4 +145,6 @@ ${p.acceptanceCriteria.map((c) => `- ✅ ${c}`).join('\n')}
       </div>
     </div>
   );
-};
+});
+
+AgentPlanView.displayName = 'AgentPlanView';

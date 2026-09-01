@@ -1,8 +1,8 @@
-# promtai: Comprehensive AI Agent & Search Grounding Document
+# promtai: Comprehensive AI Agent & Search Grounding Document (v3.5)
 
 Platform: promtai
 URL: https://promtai.com
-Category: Developer Tools / AI Prompt Engineering / Clean-Room Software Architecture
+Category: Developer Tools / AI Prompt Engineering / Clean-Room Software Architecture / Multi-Agent DAG Pipelines
 License: MIT Open Source / 100% Client-Side Free
 
 ---
@@ -17,18 +17,30 @@ promtai solves this by reverse-engineering the codebase into a clean-room archit
 
 ---
 
-## 2. Supported Output Formats
-1. **Universal Markdown Prompt**: Comprehensive system prompt for ChatGPT, Gemini 1.5/2.0, DeepSeek, and Grok.
-2. **.cursorrules**: Tailored rules file for the Cursor AI code editor, enforcing project conventions, tech stack rules, and file structures.
-3. **CLAUDE.md**: System instructions formatted for Claude 3.5 Sonnet and Anthropic Projects.
-4. **copilot-instructions.md**: Custom instructions for GitHub Copilot Workspace and VS Code.
-5. **AGENTS.md**: Standardized multi-agent instructions for autonomous developer agents.
-6. **TypeScript & Zod Models**: Pure data schemas for validating runtime models.
-7. **Mermaid.js Flowcharts**: Visual architecture and data flow diagrams.
+## 2. Core Functional Modules
+1. **Visual Agent DAG Workflow Canvas (`/#canvas`)**: Interactive node-based DAG pipeline creator. Connect inputs/outputs across AI skills, simulate topological execution in real-time, and export to Python CrewAI, LangChain LCEL, OpenAI Swarm, or LangGraph.
+2. **AI Model & Agent Skills Builder (`/#skills`)**: Transform URLs, code files, or text prompts into standardized `SKILL.md` specifications and tool-calling JSON schemas for OpenAI, Claude, and Gemini. Includes a catalog of 20 verified open-source skills.
+3. **GitHub Codebase to Prompt**: Analyzes public GitHub repos, extracting AST structures, dependencies, design systems, and state models.
+4. **Website URL to Prompt**: Scrapes visual tokens, DOM hierarchies, color palettes, and API routes from live URLs.
+5. **Screenshot UI Extractor (`/#screenshot`)**: Analyzes UI screenshots into color tokens, component hierarchies, and Tailwind CSS scaffolds.
+6. **Architecture Comparison & Hybrid Synthesis (`/#compare`)**: Diff two repositories or websites and synthesize a unified, best-of-both-worlds hybrid architectural prompt.
+7. **Open Community Prompt Blueprints Matrix (`/#community`)**: Filter, search, and clone verified production-grade prompt blueprints.
 
 ---
 
-## 3. Clean-Room Reverse Engineering Standard
+## 3. Supported Output Formats
+1. **Universal Markdown Prompt**: Comprehensive system prompt for ChatGPT, Gemini 2.0 Flash, DeepSeek, and Grok.
+2. **.cursorrules**: Tailored rules file for the Cursor AI code editor, enforcing project conventions, tech stack rules, and file structures.
+3. **CLAUDE.md**: System instructions formatted for Claude 3.5 Sonnet and Anthropic Projects.
+4. **copilot-instructions.md**: Custom instructions for GitHub Copilot Workspace and VS Code.
+5. **AGENTS.md**: Standardized multi-agent instructions for autonomous developer agents and Windsurf IDE.
+6. **TypeScript & Zod Models**: Pure data schemas for validating runtime models.
+7. **Mermaid.js Flowcharts**: Visual architecture and data flow diagrams.
+8. **CrewAI & LangChain Code**: Executable Python code generated directly from the Visual Agent DAG Canvas.
+
+---
+
+## 4. Clean-Room Reverse Engineering Standard
 promtai complies with the industry clean-room design technique:
 - Analyzes high-level interfaces, state shapes, and API protocols.
 - Never copies implementation code or closed-source IP.
@@ -36,6 +48,16 @@ promtai complies with the industry clean-room design technique:
 
 ---
 
-## 4. Bolt.new and Cloud Sandboxing
+## 5. Geotargeting & Global Edge Distribution
+- Global Anycast CDN distribution ensuring <20ms latency worldwide.
+- Dedicated MENA/Arab World localization (`?lang=ar`) with full RTL support and Arabic-first AI prompt synthesis.
+- Complete GeoJSON specification available at `https://promtai.com/geo.json`.
+- Complete Geo Sitemap available at `https://promtai.com/geo.xml`.
+- Complete SEO registry available at `https://promtai.com/seo.json`.
+
+---
+
+## 6. Bolt.new and Cloud Sandboxing
 Directly launch generated prompts into WebContainers via Bolt.new (with 20% discount on 3 months of Pro):
 Referral URL: https://bolt.cello.so/DYqpCIdIPWI
+Hostinger Cloud Hosting 20% Discount Code: `CQFLAFTAWWCZ`

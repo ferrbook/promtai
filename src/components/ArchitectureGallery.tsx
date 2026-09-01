@@ -9,7 +9,7 @@ interface ArchitectureGalleryProps {
   onSelectRepo: (repo: SampleRepo) => void;
 }
 
-export const ArchitectureGallery: React.FC<ArchitectureGalleryProps> = ({ lang, onSelectRepo }) => {
+export const ArchitectureGallery: React.FC<ArchitectureGalleryProps> = React.memo(({ lang, onSelectRepo }) => {
   const t = translations[lang];
 
   return (
@@ -97,4 +97,6 @@ export const ArchitectureGallery: React.FC<ArchitectureGalleryProps> = ({ lang, 
       </div>
     </div>
   );
-};
+});
+
+ArchitectureGallery.displayName = 'ArchitectureGallery';

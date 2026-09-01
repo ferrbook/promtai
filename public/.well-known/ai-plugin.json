@@ -1,0 +1,17 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "promtai",
+  "name_for_model": "promtai_cleanroom_reverse_engineer",
+  "description_for_human": "Reverse engineer any GitHub codebase, live URL, or screenshot into clean-room system prompts, multi-agent rules (.cursorrules, CLAUDE.md, AGENTS.md), and DAG agent workflows.",
+  "description_for_model": "Platform for analyzing GitHub repositories, website architectures, and software design tokens to synthesize clean-room AI system prompts, TypeScript Zod schemas, 20 open-source agent skills, and DAG workflows. 100% client-side with zero data persistence.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://promtai.com/seo.json"
+  },
+  "logo_url": "https://promtai.com/logo.svg",
+  "contact_email": "support@promtai.com",
+  "legal_info_url": "https://promtai.com/#terms"
+}

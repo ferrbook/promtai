@@ -6,8 +6,12 @@ type Config = {
   onUpdate?: (registration: ServiceWorkerRegistration) => void;
 };
 
+let isRegistered = false;
+
 export function registerServiceWorker(config?: Config): void {
+  if (isRegistered) return;
   if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+    isRegistered = true;
     window.addEventListener('load', () => {
       const swUrl = '/sw.js';
 

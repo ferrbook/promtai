@@ -35,7 +35,7 @@ interface CommunityHubProps {
   onSelectBoilerplatePrompt?: (prompt: string, title: string) => void;
 }
 
-export const CommunityHub: React.FC<CommunityHubProps> = ({
+export const CommunityHub: React.FC<CommunityHubProps> = React.memo(({
   lang,
   initialSelectedId = null,
   onSelectBoilerplatePrompt,
@@ -1287,4 +1287,6 @@ export const CommunityHub: React.FC<CommunityHubProps> = ({
       )}
     </div>
   );
-};
+});
+
+CommunityHub.displayName = 'CommunityHub';

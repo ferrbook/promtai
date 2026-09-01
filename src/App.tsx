@@ -6,6 +6,8 @@ import { ArchitectureGallery } from './components/ArchitectureGallery';
 import { ScreenshotUploader } from './components/ScreenshotUploader';
 import { ArchitectureComparison } from './components/ArchitectureComparison';
 import { CommunityHub } from './components/CommunityHub';
+import { SkillBuilderView } from './components/SkillBuilderView';
+import { AgentWorkflowCanvas } from './components/AgentWorkflowCanvas';
 import { HostingerBanner } from './components/HostingerBanner';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { LegalModal } from './components/LegalModal';
@@ -155,7 +157,27 @@ export default function App() {
   // Check URL Hash & Query on initial mount for zero-server shared state
   useEffect(() => {
     try {
-      const hash = window.location.hash || '';
+      const hash = (window.location.hash || '').toLowerCase();
+      if (hash.includes('canvas') || hash.includes('workflow')) {
+        setMode('canvas');
+        return;
+      }
+      if (hash.includes('skills')) {
+        setMode('skills');
+        return;
+      }
+      if (hash.includes('screenshot')) {
+        setMode('screenshot');
+        return;
+      }
+      if (hash.includes('compare')) {
+        setMode('compare');
+        return;
+      }
+      if (hash.includes('gallery')) {
+        setMode('gallery');
+        return;
+      }
       if (hash.includes('community')) {
         setMode('community');
         const match = hash.match(/blueprint-([a-zA-Z0-9_-]+)/);
@@ -163,6 +185,18 @@ export default function App() {
           setCommunitySelectedId(match[1]);
         }
         return;
+      }
+
+      // Legal & Tool Modals via hash routing
+      const modalKeys: LegalModalType[] = [
+        'features', 'run-local', 'install-app', 'extension', 'sandbox',
+        'guide', 'sitemap', 'cleanroom', 'faq', 'about', 'privacy', 'terms', 'license'
+      ];
+      for (const key of modalKeys) {
+        if (key && hash.includes(key)) {
+          setLegalModalType(key);
+          break;
+        }
       }
 
       const parsedShare = decodeShareableUrl(window.location.href);
@@ -205,7 +239,7 @@ export default function App() {
     }
   }, []);
 
-  const handleSubmit = async (urlToSubmit = inputUrl, stackOverride = targetStack) => {
+  const handleSubmit = React.useCallback(async (urlToSubmit = inputUrl, stackOverride = targetStack) => {
     const url = urlToSubmit.trim();
     if (!url) return;
     setLoading(true);
@@ -226,9 +260,9 @@ export default function App() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [inputUrl, targetStack, mode]);
 
-  const handleSelectSampleRepo = (repo: SampleRepo) => {
+  const handleSelectSampleRepo = React.useCallback((repo: SampleRepo) => {
     setInputUrl(repo.url);
     if (repo.url.includes('github.com')) {
       setMode('codebase');
@@ -236,26 +270,26 @@ export default function App() {
       setMode('website');
     }
     handleSubmit(repo.url, targetStack);
-  };
+  }, [handleSubmit, targetStack]);
 
-  const handleSelectHistoryItem = (item: SavedHistoryItem) => {
+  const handleSelectHistoryItem = React.useCallback((item: SavedHistoryItem) => {
     setInputUrl(item.url);
     setMode(item.mode);
     handleSubmit(item.url, targetStack);
-  };
+  }, [handleSubmit, targetStack]);
 
-  const handleSelectTargetStack = (stack: TargetStackPreset) => {
+  const handleSelectTargetStack = React.useCallback((stack: TargetStackPreset) => {
     setTargetStack(stack);
     if (inputUrl.trim()) {
       handleSubmit(inputUrl, stack);
     }
-  };
+  }, [handleSubmit, inputUrl]);
 
-  const handleScreenshotExtracted = (data: ExtractedWebsiteData) => {
+  const handleScreenshotExtracted = React.useCallback((data: ExtractedWebsiteData) => {
     setWebsiteData(data);
     setRepoData(null);
     setInputUrl(data.url);
-  };
+  }, []);
 
   return (
     <div className={`min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans transition-colors ${lang === 'ar' ? 'font-tajawal' : ''}`}>
@@ -267,6 +301,8 @@ export default function App() {
         setTheme={setTheme}
         onOpenModal={(modal) => setLegalModalType(modal)}
         deferredPrompt={deferredPrompt}
+        mode={mode}
+        setMode={setMode}
       />
 
       {/* Offline Status & Update Notice Banner */}
@@ -296,7 +332,14 @@ export default function App() {
           </div>
         )}
 
-        {/* 1. Screenshot-to-Architecture View */}
+        {/* 1. Visual Agent Workflow Canvas (DAG) */}
+        {mode === 'canvas' && (
+          <div className="max-w-5xl mx-auto mt-4">
+            <AgentWorkflowCanvas lang={lang} />
+          </div>
+        )}
+
+        {/* 2. Screenshot-to-Architecture View */}
         {mode === 'screenshot' && (
           <div className="max-w-4xl mx-auto mt-4">
             <ScreenshotUploader
@@ -306,14 +349,14 @@ export default function App() {
           </div>
         )}
 
-        {/* 2. Architecture Comparison View */}
+        {/* 3. Architecture Comparison View */}
         {mode === 'compare' && (
           <div className="max-w-4xl mx-auto mt-4">
             <ArchitectureComparison lang={lang} />
           </div>
         )}
 
-        {/* 3. Community Boilerplate Matrix Hub */}
+        {/* 4. Community Boilerplate Matrix Hub */}
         {mode === 'community' && (
           <CommunityHub
             lang={lang}
@@ -321,7 +364,14 @@ export default function App() {
           />
         )}
 
-        {/* 4. Gallery View */}
+        {/* 5. AI Skills Builder & 20 Open-Source Skills Library */}
+        {mode === 'skills' && (
+          <SkillBuilderView
+            lang={lang}
+          />
+        )}
+
+        {/* 6. Gallery View */}
         {mode === 'gallery' && (
           <ArchitectureGallery
             lang={lang}

@@ -16,7 +16,7 @@ interface HealthAuditCardProps {
   lang: LanguageType;
 }
 
-export const HealthAuditCard: React.FC<HealthAuditCardProps> = ({ audit, lang }) => {
+export const HealthAuditCard: React.FC<HealthAuditCardProps> = React.memo(({ audit, lang }) => {
   const t = translations[lang];
 
   return (
@@ -118,4 +118,7 @@ export const HealthAuditCard: React.FC<HealthAuditCardProps> = ({ audit, lang })
       </div>
     </div>
   );
-};
+});
+
+HealthAuditCard.displayName = 'HealthAuditCard';
+

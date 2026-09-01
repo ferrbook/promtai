@@ -21,7 +21,7 @@ interface PlatformFeaturesProps {
   onOpenModal?: (type: any) => void;
 }
 
-export const PlatformFeatures: React.FC<PlatformFeaturesProps> = ({ lang, onOpenModal }) => {
+export const PlatformFeatures: React.FC<PlatformFeaturesProps> = React.memo(({ lang, onOpenModal }) => {
   const isAr = lang === 'ar';
 
   const features = [
@@ -146,4 +146,6 @@ export const PlatformFeatures: React.FC<PlatformFeaturesProps> = ({ lang, onOpen
       </div>
     </section>
   );
-};
+});
+
+PlatformFeatures.displayName = 'PlatformFeatures';

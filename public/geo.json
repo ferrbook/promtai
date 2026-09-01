@@ -1,0 +1,120 @@
+{
+  "$schema": "https://geojson.org/schema/GeoJSON.json",
+  "type": "FeatureCollection",
+  "platform": {
+    "name": "promtai",
+    "url": "https://promtai.com",
+    "category": "Global Developer Infrastructure & Clean-Room AI Prompt Architecture",
+    "defaultLocale": "en",
+    "supportedLocales": ["en", "ar", "es", "fr", "de", "zh", "ja"],
+    "distribution": "Edge CDN Global Anycast Network",
+    "privacyProtocol": "100% Client-Side In-Browser Computation (Zero Data Transmission)"
+  },
+  "regions": {
+    "global": {
+      "coverage": "Worldwide (195 Countries)",
+      "targetAudiences": ["Software Engineers", "AI Researchers", "Prompt Engineers", "Full-Stack Developers", "Product Architects"],
+      "latencyTier": "< 20ms Edge Response"
+    },
+    "middle_east_north_africa": {
+      "nameAr": "الشرق الأوسط وشمال أفريقيا",
+      "countries": ["SA", "AE", "EG", "KW", "QA", "OM", "BH", "JO", "IQ", "MA", "DZ", "TN", "LB"],
+      "primaryLanguage": "ar",
+      "specialization": "Arabic-First AI Agent Prompts, Clean-Room Reverse Engineering, Local RTL Optimization"
+    },
+    "north_america": {
+      "countries": ["US", "CA"],
+      "primaryLanguage": "en",
+      "specialization": "Cursor Rules, Claude 3.5 Sonnet Prompt Synthesis, Silicon Valley Tech Stacks"
+    },
+    "europe": {
+      "countries": ["GB", "DE", "FR", "NL", "SE", "CH", "IE"],
+      "primaryLanguage": "en",
+      "specialization": "GDPR-Compliant Zero-Telemetry AI Architecture, Clean-Room Protocol Standards"
+    },
+    "asia_pacific": {
+      "countries": ["SG", "JP", "KR", "IN", "AU"],
+      "primaryLanguage": "en",
+      "specialization": "High-Density AI Tool Calling Schemas, Edge PWA Systems"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [0.0, 20.0]
+      },
+      "properties": {
+        "id": "promtai-global-anycast",
+        "title": "promtai Global Edge AI Engineering Node",
+        "description": "Global edge availability for clean-room prompt reverse engineering, DAG agent workflow generation, and 20 open-source AI skills.",
+        "url": "https://promtai.com/",
+        "schemaType": "SoftwareApplication",
+        "isFree": true,
+        "supportedFrameworks": ["Cursor", "Claude", "ChatGPT", "Windsurf", "Bolt.new", "CrewAI", "LangChain", "AutoGen"],
+        "modes": {
+          "canvas": "https://promtai.com/#canvas",
+          "skills": "https://promtai.com/#skills",
+          "gallery": "https://promtai.com/#gallery",
+          "compare": "https://promtai.com/#compare",
+          "screenshot": "https://promtai.com/#screenshot",
+          "community": "https://promtai.com/#community"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [46.7136, 24.7136]
+      },
+      "properties": {
+        "id": "promtai-mena-hub",
+        "title": "promtai MENA & Arab World AI Developer Gateway (بوابة مطوري الذكاء الاصطناعي)",
+        "description": "منصة promtai لهندسة البرومبتات العكسية النظيفة ومصمم وكلاء الذكاء الاصطناعي المرئي بتقنية DAG باللغة العربية والإنجليزية بكافة الأنماط (الوكلاء، المهارات، المعرض، المقارنة، لقطات الشاشة).",
+        "url": "https://promtai.com/?lang=ar",
+        "country": "SA",
+        "region": "MENA",
+        "modes": {
+          "canvas": "https://promtai.com/#canvas?lang=ar",
+          "skills": "https://promtai.com/#skills?lang=ar",
+          "gallery": "https://promtai.com/#gallery?lang=ar",
+          "compare": "https://promtai.com/#compare?lang=ar",
+          "screenshot": "https://promtai.com/#screenshot?lang=ar",
+          "community": "https://promtai.com/#community?lang=ar"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-122.0842, 37.4220]
+      },
+      "properties": {
+        "id": "promtai-na-hub",
+        "title": "promtai North America Edge Gateway",
+        "description": "Silicon Valley & North American developer hub for instant GitHub-to-Prompt and Clean-Room architecture extraction.",
+        "url": "https://promtai.com/?lang=en",
+        "country": "US",
+        "region": "NA"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-0.1278, 51.5074]
+      },
+      "properties": {
+        "id": "promtai-eu-hub",
+        "title": "promtai Europe GDPR-Compliant Edge Gateway",
+        "description": "Zero-telemetry, zero-cookie client-side prompt reverse engineering and TypeScript Zod schema extractor.",
+        "url": "https://promtai.com/?lang=en",
+        "country": "GB",
+        "region": "EU"
+      }
+    }
+  ]
+}

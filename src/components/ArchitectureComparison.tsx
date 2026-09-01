@@ -20,7 +20,7 @@ interface ArchitectureComparisonProps {
   lang: LanguageType;
 }
 
-export const ArchitectureComparison: React.FC<ArchitectureComparisonProps> = ({ lang }) => {
+export const ArchitectureComparison: React.FC<ArchitectureComparisonProps> = React.memo(({ lang }) => {
   const t = translations[lang];
   const [urlA, setUrlA] = useState('https://github.com/vercel/next.js');
   const [urlB, setUrlB] = useState('https://github.com/vitejs/vite');
@@ -308,4 +308,6 @@ export const ArchitectureComparison: React.FC<ArchitectureComparisonProps> = ({ 
       )}
     </div>
   );
-};
+});
+
+ArchitectureComparison.displayName = 'ArchitectureComparison';

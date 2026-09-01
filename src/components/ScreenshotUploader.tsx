@@ -12,7 +12,7 @@ interface ScreenshotUploaderProps {
   setLoading?: (l: boolean) => void;
 }
 
-export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
+export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = React.memo(({
   lang,
   onScreenshotExtracted,
   onAnalysisComplete,
@@ -163,4 +163,6 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
       </div>
     </div>
   );
-};
+});
+
+ScreenshotUploader.displayName = 'ScreenshotUploader';

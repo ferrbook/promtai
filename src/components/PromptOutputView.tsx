@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
+import { motion } from 'motion/react';
 import { 
   Copy, 
   Check, 
@@ -23,7 +24,8 @@ import {
   Zap,
   Scale,
   Search,
-  Building
+  Building,
+  FileJson
 } from 'lucide-react';
 import { 
   ExtractedRepoData, 
@@ -55,7 +57,7 @@ interface PromptOutputViewProps {
   onOpenSandboxModal: () => void;
 }
 
-export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
+export const PromptOutputView: React.FC<PromptOutputViewProps> = React.memo(({
   lang,
   repoData,
   websiteData,
@@ -68,31 +70,43 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
   const [verbosity, setVerbosity] = useState<PromptVerbosityLevel>('balanced');
   const [copied, setCopied] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [jsonDownloadSuccess, setJsonDownloadSuccess] = useState(false);
   const [shareLinkCopied, setShareLinkCopied] = useState(false);
   const [customPromptOverride, setCustomPromptOverride] = useState<string | null>(null);
   const isChunkingMode = activeTab === 'chunks';
 
-  const handleToggleChunkingMode = () => {
-    if (activeTab === 'chunks') {
-      setActiveTab('cursor');
-    } else {
-      setActiveTab('chunks');
-    }
-  };
+  const handleToggleChunkingMode = useCallback(() => {
+    setActiveTab(prev => prev === 'chunks' ? 'cursor' : 'chunks');
+  }, []);
 
-  if (!repoData && !websiteData) return null;
+  const currentStack = useMemo(() => {
+    return repoData?.targetStack || websiteData?.targetStack || 'original';
+  }, [repoData?.targetStack, websiteData?.targetStack]);
 
-  const currentStack = repoData?.targetStack || websiteData?.targetStack || 'original';
-  const inspection = repoData?.inspection || websiteData?.inspection;
-  const title = repoData ? `${repoData.owner}/${repoData.repo}` : websiteData?.domain || 'App';
-  const rawUrl = repoData ? `https://github.com/${repoData.owner}/${repoData.repo}` : websiteData?.url || '';
-  const detectedStackList = repoData?.detectedStack || websiteData?.detectedFrameworks || [];
-  const treeFiles = repoData?.treeFiles || ['src/App.tsx', 'src/types.ts', 'src/components/Navbar.tsx'];
+  const inspection = useMemo(() => {
+    return repoData?.inspection || websiteData?.inspection;
+  }, [repoData?.inspection, websiteData?.inspection]);
 
-  // Determine current active prompt text based on tab
-  const getRawTabPrompt = (tab: RuleTabType): string => {
+  const title = useMemo(() => {
+    return repoData ? `${repoData.owner}/${repoData.repo}` : websiteData?.domain || 'App';
+  }, [repoData, websiteData]);
+
+  const rawUrl = useMemo(() => {
+    return repoData ? `https://github.com/${repoData.owner}/${repoData.repo}` : websiteData?.url || '';
+  }, [repoData, websiteData]);
+
+  const detectedStackList = useMemo(() => {
+    return repoData?.detectedStack || websiteData?.detectedFrameworks || [];
+  }, [repoData?.detectedStack, websiteData?.detectedFrameworks]);
+
+  const treeFiles = useMemo(() => {
+    return repoData?.treeFiles || ['src/App.tsx', 'src/types.ts', 'src/components/Navbar.tsx'];
+  }, [repoData?.treeFiles]);
+
+  // Determine current active prompt text based on tab with memoization
+  const rawTabPrompt = useMemo((): string => {
     if (repoData) {
-      switch (tab) {
+      switch (activeTab) {
         case 'cursor':
           return repoData.systemPromptForCursor;
         case 'claude':
@@ -109,7 +123,7 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
           return repoData.masterPrompt;
       }
     } else if (websiteData) {
-      switch (tab) {
+      switch (activeTab) {
         case 'cursor':
           return websiteData.systemPromptForCursor;
         case 'claude':
@@ -127,34 +141,27 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
       }
     }
     return '';
-  };
+  }, [repoData, websiteData, activeTab]);
 
-  const getCurrentPrompt = (): string => {
+  const currentPrompt = useMemo((): string => {
     if (customPromptOverride && activeTab === 'refine') {
       return customPromptOverride;
     }
 
-    const raw = getRawTabPrompt(activeTab);
-    return adjustPromptVerbosity(raw, verbosity, activeTab, {
+    return adjustPromptVerbosity(rawTabPrompt, verbosity, activeTab, {
       title,
       stack: detectedStackList,
       files: treeFiles,
     });
-  };
+  }, [customPromptOverride, activeTab, rawTabPrompt, verbosity, title, detectedStackList, treeFiles]);
 
-  const currentPrompt = customPromptOverride && activeTab === 'refine' ? customPromptOverride : getCurrentPrompt();
-  const promptTokenCount = estimatePromptTokens(currentPrompt);
+  const promptTokenCount = useMemo(() => {
+    return estimatePromptTokens(currentPrompt);
+  }, [currentPrompt]);
 
-  const verbosityLevelsConfig: {
-    id: PromptVerbosityLevel;
-    val: number;
-    label: string;
-    desc: string;
-    icon: typeof Zap;
-    tokenBadge: string;
-  }[] = [
+  const verbosityLevelsConfig = useMemo(() => [
     {
-      id: 'concise',
+      id: 'concise' as PromptVerbosityLevel,
       val: 1,
       label: t.verbosityConcise,
       desc: t.verbosityConciseDesc,
@@ -162,7 +169,7 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
       tokenBadge: '~250-350 tok',
     },
     {
-      id: 'balanced',
+      id: 'balanced' as PromptVerbosityLevel,
       val: 2,
       label: t.verbosityBalanced,
       desc: t.verbosityBalancedDesc,
@@ -170,7 +177,7 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
       tokenBadge: '~700-900 tok',
     },
     {
-      id: 'detailed',
+      id: 'detailed' as PromptVerbosityLevel,
       val: 3,
       label: t.verbosityDetailed,
       desc: t.verbosityDetailedDesc,
@@ -178,14 +185,14 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
       tokenBadge: '~1,300-1,600 tok',
     },
     {
-      id: 'exhaustive',
+      id: 'exhaustive' as PromptVerbosityLevel,
       val: 4,
       label: t.verbosityExhaustive,
       desc: t.verbosityExhaustiveDesc,
       icon: Building,
       tokenBadge: '~2,400-2,900 tok',
     },
-  ];
+  ], [t.verbosityConcise, t.verbosityConciseDesc, t.verbosityBalanced, t.verbosityBalancedDesc, t.verbosityDetailed, t.verbosityDetailedDesc, t.verbosityExhaustive, t.verbosityExhaustiveDesc]);
 
   const getVerbosityNumber = (lvl: PromptVerbosityLevel): number => {
     switch (lvl) {
@@ -207,12 +214,12 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
     }
   };
 
-  const handleSliderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleSliderChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const num = parseInt(e.target.value, 10);
     setVerbosity(getVerbosityFromNumber(num));
-  };
+  }, []);
 
-  const handleCopy = async () => {
+  const handleCopy = useCallback(async () => {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(currentPrompt);
@@ -232,16 +239,16 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     }
-  };
+  }, [currentPrompt]);
 
-  const handleShareUrl = () => {
+  const handleShareUrl = useCallback(() => {
     const shareableLink = encodeShareableUrl(title, rawUrl, currentStack);
     navigator.clipboard.writeText(shareableLink);
     setShareLinkCopied(true);
     setTimeout(() => setShareLinkCopied(false), 2500);
-  };
+  }, [title, rawUrl, currentStack]);
 
-  const handleDownloadSingleFile = () => {
+  const handleDownloadSingleFile = useCallback(() => {
     let filename = 'system_prompt.md';
     if (activeTab === 'cursor') filename = '.cursorrules';
     else if (activeTab === 'claude') filename = 'CLAUDE.md';
@@ -257,7 +264,7 @@ export const PromptOutputView: React.FC<PromptOutputViewProps> = ({
     document.body.appendChild(element);
     element.click();
     document.body.removeChild(element);
-  };
+  }, [activeTab, currentPrompt, repoData?.repo, websiteData?.domain]);
 
   const handleDownloadFullRulePack = () => {
     const data = repoData || websiteData;
@@ -315,10 +322,63 @@ ${chatgpt}
     setTimeout(() => setDownloadSuccess(false), 2500);
   };
 
+  const handleDownloadStructuredJSON = () => {
+    const data = repoData || websiteData;
+    if (!data) return;
+
+    const structuredPayload = {
+      schemaVersion: 'promtai-clean-room-v1.0',
+      exportedAt: new Date().toISOString(),
+      exporter: 'promtai (https://promtai.com)',
+      compliance: {
+        protocol: 'Clean-Room Reverse Engineering & Non-Infringement Standard',
+        execution: '100% Client-Side In-Browser Computation (Zero Server Storage)',
+        license: 'MIT'
+      },
+      metadata: {
+        title,
+        url: rawUrl,
+        type: repoData ? 'git_repository' : 'website_dom',
+        targetStack: currentStack,
+        detectedStack: detectedStackList,
+        treeFiles,
+        description: repoData ? repoData.description : (websiteData ? `Design tokens and UI structure extracted from ${websiteData.domain}` : ''),
+        inspection,
+      },
+      systemPrompts: {
+        cursorRules: repoData?.systemPromptForCursor || websiteData?.systemPromptForCursor || '',
+        claudeRules: repoData?.systemPromptForClaude || websiteData?.systemPromptForClaude || '',
+        copilotInstructions: repoData?.systemPromptForCopilot || websiteData?.systemPromptForCopilot || '',
+        agentsInstructions: repoData?.systemPromptForAgents || websiteData?.systemPromptForAgents || '',
+        chatgptPrompt: repoData?.systemPromptForChatGPT || websiteData?.systemPromptForChatGPT || '',
+        masterPrompt: repoData?.masterPrompt || websiteData?.masterPrompt || '',
+        formattedMarkdown: repoData?.formattedMarkdown || websiteData?.formattedMarkdown || '',
+      }
+    };
+
+    const jsonString = JSON.stringify(structuredPayload, null, 2);
+    const filename = `${repoData?.repo || websiteData?.domain || 'architecture'}_data.json`;
+    const element = document.createElement('a');
+    const file = new Blob([jsonString], { type: 'application/json;charset=utf-8' });
+    element.href = URL.createObjectURL(file);
+    element.download = filename;
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+
+    setJsonDownloadSuccess(true);
+    setTimeout(() => setJsonDownloadSuccess(false), 2500);
+  };
+
   const activeVerbosityObj = verbosityLevelsConfig.find((v) => v.id === verbosity) || verbosityLevelsConfig[1];
 
   return (
-    <div className="max-w-4xl mx-auto mt-8 space-y-6">
+    <motion.div 
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="max-w-4xl mx-auto mt-8 space-y-6"
+    >
       {/* Share Toast Banner */}
       {shareLinkCopied && (
         <div className="p-3 bg-emerald-50 border-2 border-emerald-500 rounded-xl text-xs font-bold text-emerald-900 flex items-center justify-between shadow-[3px_3px_0px_0px_rgba(5,150,105,1)]">
@@ -420,6 +480,26 @@ ${chatgpt}
                 <FileArchive className="w-4 h-4 text-slate-700 dark:text-slate-300" />
               )}
               <span>{t.downloadRules}</span>
+            </button>
+
+            {/* Structured JSON Export Button for Offline Use */}
+            <button
+              id="prompt-output-json-btn"
+              onClick={handleDownloadStructuredJSON}
+              className="px-3.5 py-2 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-950 dark:text-indigo-200 font-bold text-xs sm:text-sm rounded-xl border-2 border-indigo-900 dark:border-indigo-700 shadow-[2px_2px_0px_0px_rgba(49,46,129,1)] dark:shadow-[2px_2px_0px_0px_rgba(99,102,241,0.8)] transition flex items-center space-x-1.5 rtl:space-x-reverse active:translate-x-[1px] active:translate-y-[1px]"
+              title={t.downloadJsonTitle}
+            >
+              {jsonDownloadSuccess ? (
+                <>
+                  <Check className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  <span>{lang === 'ar' ? 'تم التصدير' : 'Exported'}</span>
+                </>
+              ) : (
+                <>
+                  <FileJson className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                  <span>{t.downloadJson}</span>
+                </>
+              )}
             </button>
 
             <button
@@ -681,7 +761,7 @@ ${chatgpt}
         {/* 5. Refine & BYOK */}
         {activeTab === 'refine' && (
           <PromptRefiner
-            basePrompt={getCurrentPrompt()}
+            basePrompt={currentPrompt}
             lang={lang}
             onPromptUpdated={(newPrompt) => setCustomPromptOverride(newPrompt)}
           />
@@ -801,6 +881,8 @@ ${chatgpt}
           </div>
         )}
       </div>
-    </div>
+    </motion.div>
   );
-};
+});
+
+PromptOutputView.displayName = 'PromptOutputView';

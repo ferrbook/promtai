@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { 
   Copy, 
   Check, 
@@ -19,18 +19,18 @@ interface ArchitectureFlowchartProps {
   lang: LanguageType;
 }
 
-export const ArchitectureFlowchart: React.FC<ArchitectureFlowchartProps> = ({ data, lang }) => {
+export const ArchitectureFlowchart: React.FC<ArchitectureFlowchartProps> = React.memo(({ data, lang }) => {
   const t = translations[lang];
   const [copied, setCopied] = useState(false);
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
 
-  const handleCopyMermaid = () => {
+  const handleCopyMermaid = useCallback(() => {
     navigator.clipboard.writeText(data.mermaidCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-  };
+  }, [data.mermaidCode]);
 
-  const handleDownloadSvg = () => {
+  const handleDownloadSvg = useCallback(() => {
     const svgElement = document.getElementById('promtai-architecture-svg');
     if (!svgElement) return;
     const svgData = new XMLSerializer().serializeToString(svgElement);
@@ -41,7 +41,7 @@ export const ArchitectureFlowchart: React.FC<ArchitectureFlowchartProps> = ({ da
     downloadLink.download = `architecture-flowchart.svg`;
     downloadLink.click();
     URL.revokeObjectURL(svgUrl);
-  };
+  }, []);
 
   const getNodeIcon = (category: string) => {
     switch (category) {
@@ -169,4 +169,6 @@ export const ArchitectureFlowchart: React.FC<ArchitectureFlowchartProps> = ({ da
       </div>
     </div>
   );
-};
+});
+
+ArchitectureFlowchart.displayName = 'ArchitectureFlowchart';

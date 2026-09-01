@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   
-  <!-- Main Application URL -->
+  <!-- 1. Main Root / Home Gateway -->
   <url>
     <loc>https://promtai.com/</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/?lang=en" />
@@ -13,60 +13,174 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://promtai.com/" />
   </url>
 
-  <!-- Developer Guidelines & 20 FAQs -->
+  <!-- 2. Visual Agent DAG Workflow Canvas -->
+  <url>
+    <loc>https://promtai.com/#canvas</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#canvas?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#canvas?lang=ar" />
+  </url>
+
+  <!-- 3. AI Model & Agent Skills Builder (20 Open Skills) -->
+  <url>
+    <loc>https://promtai.com/#skills</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#skills?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#skills?lang=ar" />
+  </url>
+
+  <!-- 4. Screenshot to UI Architecture Extractor -->
+  <url>
+    <loc>https://promtai.com/#screenshot</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#screenshot?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#screenshot?lang=ar" />
+  </url>
+
+  <!-- 5. Architecture Comparison & Hybrid Synthesis -->
+  <url>
+    <loc>https://promtai.com/#compare</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#compare?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#compare?lang=ar" />
+  </url>
+
+  <!-- 6. Community Prompt Blueprints Matrix Hub -->
+  <url>
+    <loc>https://promtai.com/#community</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://promtai.com/#community?lang=en" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://promtai.com/#community?lang=ar" />
+  </url>
+
+  <!-- 7. Architecture Gallery -->
+  <url>
+    <loc>https://promtai.com/#gallery</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 8. Developer Guidelines & Top 20 FAQs -->
   <url>
     <loc>https://promtai.com/#guide</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
 
-  <!-- Clean-Room Architecture Protocol -->
+  <!-- 9. Clean-Room Architecture Protocol -->
   <url>
     <loc>https://promtai.com/#cleanroom</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- Multi-Agent Prompt Generator for Cursor -->
+  <!-- 10. Platform Features Matrix (SEO Matrix) -->
+  <url>
+    <loc>https://promtai.com/#features</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
+  <!-- 11. Multi-Agent Prompt Generator for Cursor -->
   <url>
     <loc>https://promtai.com/#cursorrules</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- Claude 3.5 Sonnet CLAUDE.md System Prompt Synthesizer -->
+  <!-- 12. Claude 3.5 Sonnet CLAUDE.md System Prompt Synthesizer -->
   <url>
     <loc>https://promtai.com/#claude</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- Autonomous Agent Instructions (AGENTS.md & Windsurf) -->
+  <!-- 13. Autonomous Agent Instructions (AGENTS.md & Windsurf) -->
   <url>
     <loc>https://promtai.com/#agents</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.80</priority>
   </url>
 
-  <!-- Interactive Sandbox & Bolt.new Integration -->
+  <!-- 14. Interactive Sandbox & Bolt.new Integration -->
   <url>
     <loc>https://promtai.com/#sandbox</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.75</priority>
   </url>
 
-  <!-- Sitemap Directory -->
+  <!-- 15. Offline Engine Local Mode -->
+  <url>
+    <loc>https://promtai.com/#run-local</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 16. Progressive Web App (PWA) Install -->
+  <url>
+    <loc>https://promtai.com/#install-app</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 17. Browser Extension (Bookmarklet) -->
+  <url>
+    <loc>https://promtai.com/#extension</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 18. Site Sitemap Directory -->
   <url>
     <loc>https://promtai.com/#sitemap</loc>
-    <lastmod>2026-08-27</lastmod>
+    <lastmod>2026-08-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.70</priority>
+  </url>
+
+  <!-- 19. Frequently Asked Questions (FAQ) -->
+  <url>
+    <loc>https://promtai.com/#faq</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
+  </url>
+
+  <!-- 20. Privacy Policy & Zero Telemetry -->
+  <url>
+    <loc>https://promtai.com/#privacy</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
+  </url>
+
+  <!-- 21. Terms of Service & Clean-Room IP Protection -->
+  <url>
+    <loc>https://promtai.com/#terms</loc>
+    <lastmod>2026-08-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.60</priority>
   </url>
 
 </urlset>

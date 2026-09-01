@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { 
   Copy, 
   Check, 
@@ -30,7 +30,7 @@ interface MicroContextChunkViewProps {
   monorepoInfo?: MonorepoStructure;
 }
 
-export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
+export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = React.memo(({
   lang,
   domainTitle,
   stack,
@@ -40,14 +40,14 @@ export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
 }) => {
   const isAr = lang === 'ar';
 
-  const defaultSubmodules = [
+  const defaultSubmodules = useMemo(() => [
     'Core Dashboard Module (/apps/web)',
     'Authentication & Session Guard (/packages/auth)',
     'Shared Data Table & Filters (/packages/ui)',
     'Database Connector & Migrations (/packages/db)',
     'Settings & User Preferences (/apps/web/settings)',
     'Billing & Subscription Workflows (/features/billing)',
-  ];
+  ], []);
 
   const [selectedSubmodule, setSelectedSubmodule] = useState<string>(defaultSubmodules[0]);
   const [customFeatureInput, setCustomFeatureInput] = useState<string>('');
@@ -62,18 +62,23 @@ export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
     5: true,
   });
 
-  // Calculate chunks based on chosen submodule
-  const effectiveSubmodule = customFeatureInput.trim() || selectedSubmodule;
-  const chunks = generateMonorepoMicroChunks(domainTitle, stack, treeFiles, effectiveSubmodule);
+  // Calculate chunks based on chosen submodule with useMemo for fast rendering & memory efficiency
+  const effectiveSubmodule = useMemo(() => {
+    return customFeatureInput.trim() || selectedSubmodule;
+  }, [customFeatureInput, selectedSubmodule]);
 
-  const handleCopyChunk = (chunk: MicroContextChunk) => {
+  const chunks = useMemo(() => {
+    return generateMonorepoMicroChunks(domainTitle, stack, treeFiles, effectiveSubmodule);
+  }, [domainTitle, stack, treeFiles, effectiveSubmodule]);
+
+  const handleCopyChunk = useCallback((chunk: MicroContextChunk) => {
     navigator.clipboard.writeText(chunk.prompt);
     setCopiedChunkId(chunk.id);
     setTimeout(() => setCopiedChunkId(null), 2000);
-  };
+  }, []);
 
-  const handleCopyAllChunks = () => {
-    const combined = chunks.map((c, i) => {
+  const handleCopyAllChunks = useCallback(() => {
+    const combined = chunks.map((c) => {
       return `\n\n============================================================================\n${c.phaseTitle.en.toUpperCase()}\n============================================================================\n\n${c.prompt}`;
     }).join('\n\n---\n');
 
@@ -82,9 +87,9 @@ export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
     navigator.clipboard.writeText(header + combined);
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 2000);
-  };
+  }, [chunks, domainTitle, effectiveSubmodule]);
 
-  const handleDownloadMarkdown = () => {
+  const handleDownloadMarkdown = useCallback(() => {
     const combined = chunks.map((c) => {
       return `\n\n============================================================================\n${c.phaseTitle.en.toUpperCase()}\n============================================================================\n\n${c.prompt}`;
     }).join('\n\n---\n');
@@ -99,16 +104,18 @@ export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  };
+  }, [chunks, domainTitle, effectiveSubmodule]);
 
-  const toggleStepExpand = (stepNum: number) => {
+  const toggleStepExpand = useCallback((stepNum: number) => {
     setExpandedSteps(prev => ({
       ...prev,
       [stepNum]: !prev[stepNum]
     }));
-  };
+  }, []);
 
-  const totalTokens = chunks.reduce((acc, c) => acc + c.estimatedTokens, 0);
+  const totalTokens = useMemo(() => {
+    return chunks.reduce((acc, c) => acc + c.estimatedTokens, 0);
+  }, [chunks]);
 
   return (
     <div className="space-y-6">
@@ -324,4 +331,7 @@ export const MicroContextChunkView: React.FC<MicroContextChunkViewProps> = ({
       </div>
     </div>
   );
-};
+});
+
+MicroContextChunkView.displayName = 'MicroContextChunkView';
+
